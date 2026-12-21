@@ -26,6 +26,8 @@ export default function ProjectsSection() {
   const [filter, setFilter] = useState<FilterKey>("all");
   const visible = DATA.projects.filter((p) => filter === "all" || categoryOf(p) === filter);
 
+  const isSingle = visible.length === 1;
+
   return (
     <div className="flex flex-col gap-8">
       <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
@@ -67,18 +69,25 @@ export default function ProjectsSection() {
         </div>
       </div>
 
-      <motion.div layout className="grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2">
+      <motion.div
+        layout
+        transition={{ duration: 0.45, ease: DEEPMIND_EASE }}
+        className={cn(
+          "grid grid-cols-1 gap-x-8 gap-y-10",
+          !isSingle && "md:grid-cols-2",
+        )}
+      >
         <AnimatePresence mode="popLayout">
           {visible.map((project, index) => (
             <motion.div
               key={project.title}
               layout
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 8 }}
+              exit={{ opacity: 0, y: 6 }}
               transition={{ duration: 0.45, delay: index * 0.04, ease: DEEPMIND_EASE }}
             >
-              <ProjectCard project={project} />
+              <ProjectCard project={project} expanded={isSingle} />
             </motion.div>
           ))}
         </AnimatePresence>
