@@ -57,49 +57,60 @@ export default async function NotePage({ params }: Props) {
   ];
 
   return (
-    <main className="flex min-w-0 flex-col gap-8">
-      <header className="space-y-5">
+    <main className="mx-auto flex w-full max-w-3xl min-w-0 flex-col gap-10">
+      <header className="space-y-5 border-b border-border pb-8">
         <BlurFade delay={0.02}>
-          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm text-muted-foreground">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm text-muted-foreground"
+          >
             {crumbs.map((crumb) => (
               <span key={crumb.href} className="contents">
-                <Link href={crumb.href} className="max-w-full truncate transition-colors hover:text-foreground">
+                <Link
+                  href={crumb.href}
+                  className="max-w-full truncate transition-colors hover:text-primary"
+                >
                   {crumb.title}
                 </Link>
-                <ChevronRight aria-hidden className="size-3.5 shrink-0" />
+                <ChevronRight aria-hidden className="size-3.5 shrink-0 text-muted-foreground/60" />
               </span>
             ))}
-            <span aria-current="page" className="max-w-full truncate text-foreground">
+            <span aria-current="page" className="max-w-full truncate font-medium text-foreground">
               {note.title}
             </span>
           </nav>
         </BlurFade>
         <BlurFade delay={0.04}>
           <div className="space-y-3">
-            <h1 className="text-3xl font-semibold leading-tight tracking-tight text-balance sm:text-4xl">
-              {note.title}
-            </h1>
-            {note.summary && <p className="text-base leading-relaxed text-muted-foreground">{note.summary}</p>}
-            <p className="text-xs text-muted-foreground">
+            <p className="font-mono text-xs text-muted-foreground">
               Updated <time dateTime={note.updated}>{formatDate(note.updated)}</time>
             </p>
+            <h1 className="font-display text-3xl font-semibold leading-tight tracking-tight text-balance text-foreground sm:text-4xl">
+              {note.title}
+            </h1>
+            {note.summary && (
+              <p className="text-base leading-relaxed text-muted-foreground">{note.summary}</p>
+            )}
           </div>
         </BlurFade>
         {series.length > 1 && note !== root && (
           <BlurFade delay={0.06}>
-            <details className="w-fit max-w-full rounded-lg border bg-muted/20 px-3 py-2 text-sm">
-              <summary className="cursor-pointer select-none font-medium text-muted-foreground hover:text-foreground">
+            <details className="w-fit max-w-full rounded-2xl border border-border bg-surface px-4 py-3 text-sm">
+              <summary className="cursor-pointer select-none font-medium text-foreground transition-colors hover:text-primary">
                 {root.title}
               </summary>
-              <ol className="mt-3 flex flex-col gap-1 border-l pl-3">
+              <ol className="mt-3 flex flex-col gap-1 border-l border-border pl-3.5">
                 {series.slice(1).map(({ note: item, depth }) => (
                   <li key={item.slug} style={{ paddingInlineStart: `${(depth - 1) * 0.9}rem` }}>
                     {item === note ? (
-                      <span aria-current="page" className="block py-1 font-medium text-foreground">
+                      <span aria-current="page" className="block py-1 font-medium text-primary">
                         {item.title}
                       </span>
                     ) : (
-                      <Link href={href(item)} className="block py-1 text-muted-foreground transition-colors hover:text-foreground">
+                      <Link
+                        href={href(item)}
+                        className="block py-1 text-muted-foreground transition-colors hover:text-foreground"
+                      >
                         {item.title}
                       </Link>
                     )}
@@ -115,36 +126,57 @@ export default async function NotePage({ params }: Props) {
         <NoteBody markdown={note.body} />
       </article>
 
-      <footer className="space-y-6">
+      <footer className="space-y-6 border-t border-border pt-6">
         <a
           href={sourceUrl(note)}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-xs text-muted-foreground transition-colors hover:text-foreground"
+          className="inline-flex items-center text-xs font-medium text-muted-foreground transition-colors hover:text-primary"
         >
           Source on GitHub ↗
         </a>
         {(previous || next) && (
-          <nav aria-label="Previous and next notes" className="grid grid-cols-2 gap-4 border-t pt-5 text-sm">
+          <nav
+            aria-label="Previous and next notes"
+            className="grid grid-cols-1 gap-4 text-sm sm:grid-cols-2"
+          >
             <div>
               {previous && (
-                <Link href={href(previous)} rel="prev" className="flex items-start gap-2 text-muted-foreground transition-colors hover:text-foreground">
-                  <ArrowLeft aria-hidden className="mt-0.5 size-4 shrink-0" />
+                <Link
+                  href={href(previous)}
+                  rel="prev"
+                  className="group flex h-full items-start gap-3 rounded-2xl border border-border bg-card p-4 text-muted-foreground transition-colors hover:border-input hover:bg-surface/70"
+                >
+                  <ArrowLeft
+                    aria-hidden
+                    className="mt-0.5 size-4 shrink-0 transition-transform group-hover:-translate-x-0.5 group-hover:text-primary"
+                  />
                   <span className="min-w-0">
-                    <span className="block text-xs">Previous</span>
-                    <span className="mt-1 block font-medium text-foreground">{previous.title}</span>
+                    <span className="block font-mono text-xs text-muted-foreground">Previous</span>
+                    <span className="mt-1 block font-display font-medium text-foreground transition-colors group-hover:text-primary">
+                      {previous.title}
+                    </span>
                   </span>
                 </Link>
               )}
             </div>
             <div>
               {next && (
-                <Link href={href(next)} rel="next" className="flex items-start justify-end gap-2 text-right text-muted-foreground transition-colors hover:text-foreground">
+                <Link
+                  href={href(next)}
+                  rel="next"
+                  className="group flex h-full items-start justify-end gap-3 rounded-2xl border border-border bg-card p-4 text-right text-muted-foreground transition-colors hover:border-input hover:bg-surface/70"
+                >
                   <span className="min-w-0">
-                    <span className="block text-xs">Next</span>
-                    <span className="mt-1 block font-medium text-foreground">{next.title}</span>
+                    <span className="block font-mono text-xs text-muted-foreground">Next</span>
+                    <span className="mt-1 block font-display font-medium text-foreground transition-colors group-hover:text-primary">
+                      {next.title}
+                    </span>
                   </span>
-                  <ArrowRight aria-hidden className="mt-0.5 size-4 shrink-0" />
+                  <ArrowRight
+                    aria-hidden
+                    className="mt-0.5 size-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:text-primary"
+                  />
                 </Link>
               )}
             </div>

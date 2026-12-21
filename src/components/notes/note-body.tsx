@@ -34,18 +34,23 @@ export default function NoteBody({ markdown }: { markdown: string }) {
       ]}
       components={{
         pre: ({ node, children, ...props }) => (
-          <div className="note-code relative my-6 rounded-xl border">
+          <div className="note-code relative my-6 rounded-2xl border border-border">
             <CopyButton text={node ? textOf(node).replace(/\n$/, "") : ""} />
             <pre {...props}>{children}</pre>
           </div>
         ),
         table: ({ children }) => (
-          <div className="overflow-x-auto rounded-lg border">
+          <div className="my-6 overflow-x-auto rounded-2xl border border-border">
             <table>{children}</table>
           </div>
         ),
         img: ({ src, alt }) => (
-          <img src={typeof src === "string" ? src : undefined} alt={alt ?? ""} loading="lazy" className="rounded-lg" />
+          <img
+            src={typeof src === "string" ? src : undefined}
+            alt={alt ?? ""}
+            loading="lazy"
+            className="rounded-2xl border border-border/60"
+          />
         ),
       }}
     >

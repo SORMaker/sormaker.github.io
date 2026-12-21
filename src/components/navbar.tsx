@@ -1,68 +1,89 @@
+"use client";
+
 import { Icons } from "@/components/icons";
-import { Dock, DockIcon } from "@/components/magicui/dock";
 import { ModeToggle } from "@/components/mode-toggle";
-import { Separator } from "@/components/ui/separator";
-import { Tooltip, TooltipArrow, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { DATA } from "@/data/resume";
-import type { ComponentType, ReactNode } from "react";
+import { cn } from "@/lib/utils";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
-const iconClass =
-  "size-full cursor-pointer rounded-3xl border bg-background p-0 text-muted-foreground backdrop-blur-3xl transition-colors hover:bg-muted hover:text-foreground";
-
-function DockItem({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <Tooltip>
-      <TooltipTrigger asChild>{children}</TooltipTrigger>
-      <TooltipContent
-        side="top"
-        sideOffset={8}
-        className="rounded-xl bg-primary px-4 py-2 text-sm text-primary-foreground shadow-[0_10px_40px_-10px_rgba(0,0,0,0.3)] dark:shadow-[0_10px_40px_-10px_rgba(0,0,0,0.5)]"
-      >
-        <p>{label}</p>
-        <TooltipArrow className="fill-primary" />
-      </TooltipContent>
-    </Tooltip>
-  );
-}
-
-type NavLink = { href: string; icon: ComponentType<{ className?: string }>; label: string };
-
-function NavLinkItem({ href, icon: Icon, label }: NavLink) {
-  const external = href.startsWith("http");
-  return (
-    <DockItem label={label}>
-      <a href={href} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined}>
-        <DockIcon className={iconClass}>
-          <Icon className="size-full" />
-        </DockIcon>
-      </a>
-    </DockItem>
-  );
-}
-
-const social: NavLink[] = [
-  { href: DATA.contact.github, icon: Icons.github, label: "GitHub" },
-  { href: `mailto:${DATA.contact.email}`, icon: Icons.email, label: "Email" },
+const navLinks = [
+  { href: "/#about", label: "About" },
+  { href: "/#publications", label: "Publications" },
+  { href: "/#projects", label: "Projects" },
+  { href: "/#honors", label: "Honors" },
+  { href: "/blog/", label: "Blog" },
 ];
 
 export default function Navbar() {
+  const pathname = usePathname();
+  const isBlog = pathname.startsWith("/blog");
+
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-4 z-30">
-      <Dock className="pointer-events-auto relative z-50 mx-auto flex h-14 w-fit gap-2 border bg-card/90 p-2 shadow-[0_0_10px_3px] shadow-primary/5 backdrop-blur-3xl">
-        {DATA.navbar.map((link) => (
-          <NavLinkItem key={link.label} {...link} />
-        ))}
-        <Separator orientation="vertical" className="m-auto h-2/3 w-px bg-border" />
-        {social.map((link) => (
-          <NavLinkItem key={link.label} {...link} />
-        ))}
-        <Separator orientation="vertical" className="m-auto h-2/3 w-px bg-border" />
-        <DockItem label="Theme">
-          <DockIcon className={iconClass}>
-            <ModeToggle className="size-full cursor-pointer" />
-          </DockIcon>
-        </DockItem>
-      </Dock>
-    </div>
+    <header className="sticky top-0 z-40 w-full border-b border-border/80 bg-background/85 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-6 sm:px-8">
+        <Link
+          href="/"
+          className="group flex items-center gap-2.5 font-display text-[15px] font-semibold tracking-tight text-foreground transition-colors hover:text-primary"
+        >
+          <span
+            aria-hidden
+            className="inline-flex size-2 rounded-full bg-primary transition-transform duration-200 group-hover:scale-125"
+          />
+          <span>{DATA.name}</span>
+        </Link>
+
+        <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
+          {navLinks.map((item) => {
+            const active = item.href === "/blog/" && isBlog;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={cn(
+                  "rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors",
+                  active
+                    ? "bg-primary-soft text-primary-soft-foreground"
+                    : "text-muted-foreground hover:bg-surface-high hover:text-foreground",
+                )}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="flex items-center gap-1">
+          <Link
+            href="/blog/"
+            className={cn(
+              "rounded-full px-3 py-1.5 text-sm font-medium transition-colors md:hidden",
+              isBlog
+                ? "bg-primary-soft text-primary-soft-foreground"
+                : "text-muted-foreground hover:bg-surface-high hover:text-foreground",
+            )}
+          >
+            Blog
+          </Link>
+          <a
+            href={DATA.contact.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            className="inline-flex size-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-surface-high hover:text-foreground"
+          >
+            <Icons.github className="size-[18px]" />
+          </a>
+          <a
+            href={`mailto:${DATA.contact.email}`}
+            aria-label="Email"
+            className="inline-flex size-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-surface-high hover:text-foreground"
+          >
+            <Icons.email className="size-[18px]" />
+          </a>
+          <ModeToggle className="size-9 rounded-full text-muted-foreground hover:bg-surface-high hover:text-foreground" />
+        </div>
+      </div>
+    </header>
   );
 }

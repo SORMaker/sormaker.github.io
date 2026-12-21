@@ -1,40 +1,51 @@
-import { FlickeringGrid } from "@/components/magicui/flickering-grid";
+import { Icons } from "@/components/icons";
 import { DATA } from "@/data/resume";
-
-const linkClass = "text-blue-500 underline-offset-4 hover:underline";
+import { ArrowUpRight, Mail } from "lucide-react";
 
 export default function ContactSection() {
   return (
-    <div className="relative rounded-xl border p-10">
-      <div className="absolute -top-4 left-1/2 z-10 -translate-x-1/2 rounded-xl border bg-primary px-4 py-1">
-        <span className="text-sm font-medium text-background">Contact</span>
-      </div>
-      <div className="absolute inset-x-0 top-0 h-1/2 overflow-hidden rounded-xl">
-        <FlickeringGrid
-          className="h-full w-full"
-          squareSize={2}
-          gridGap={2}
-          style={{ maskImage: "linear-gradient(to bottom, black, transparent)" }}
-        />
-      </div>
-      <div className="relative flex flex-col items-center gap-4 text-center">
-        <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">Get in Touch</h2>
-        <p className="mx-auto max-w-lg text-balance text-muted-foreground">
-          I&apos;m looking for internships in embodied AI and VLA. If you&apos;re working on robot learning, I&apos;d
-          love to hear from you.{" "}
-          <a href={`mailto:${DATA.contact.email}`} className={linkClass}>
-            Send me an email
-          </a>{" "}
-          or find my code on{" "}
-          <a href={DATA.contact.github} target="_blank" rel="noopener noreferrer" className={linkClass}>
+    <div className="rounded-3xl border border-border bg-surface p-8 sm:p-12">
+      <div className="flex flex-col justify-between gap-8 md:flex-row md:items-center">
+        <div className="flex max-w-xl flex-col gap-3">
+          <span className="font-mono text-xs font-medium uppercase tracking-wider text-primary">
+            Contact
+          </span>
+          <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+            Get in Touch
+          </h2>
+          <p className="text-sm leading-relaxed text-pretty text-muted-foreground sm:text-[15.5px]">
+            I&apos;m looking for internships in embodied AI and VLA. If you&apos;re working on robot learning or
+            manipulation, I&apos;d love to hear from you.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3 md:shrink-0">
+          <a
+            href={`mailto:${DATA.contact.email}`}
+            className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+          >
+            <Mail className="size-4" aria-hidden />
+            Send an email
+          </a>
+          <a
+            href={DATA.contact.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-surface-high"
+          >
+            <Icons.github className="size-4" aria-hidden />
             GitHub
           </a>
-          , or see my publications on{" "}
-          <a href={DATA.contact.orcid} target="_blank" rel="noopener noreferrer" className={linkClass}>
+          <a
+            href={DATA.contact.orcid}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 rounded-full border border-border bg-background px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-surface-high"
+          >
             ORCID
+            <ArrowUpRight className="size-3.5" aria-hidden />
           </a>
-          .
-        </p>
+        </div>
       </div>
     </div>
   );
