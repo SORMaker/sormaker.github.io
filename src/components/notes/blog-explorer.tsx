@@ -1,11 +1,13 @@
 "use client";
 
+import { DEEPMIND_EASE, Hairline, Reveal } from "@/components/reveal";
 import { cn } from "@/lib/utils";
-import { ArrowUpRight, BookOpen, Layers, Search, X } from "lucide-react";
+import { ArrowUpRight, Search, X } from "lucide-react";
+import { motion } from "motion/react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 
-export type BlogExplorerNote = {
+export type BlogNoteItem = {
   slug: string;
   title: string;
   summary?: string;
@@ -20,20 +22,11 @@ export function BlogExplorer({
   notes,
   totalNotes,
 }: {
-  notes: BlogExplorerNote[];
+  notes: BlogNoteItem[];
   totalNotes: number;
 }) {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<FilterMode>("all");
-
-  const counts = useMemo(() => {
-    const series = notes.filter((n) => n.childCount > 0).length;
-    return {
-      all: notes.length,
-      series,
-      standalone: notes.length - series,
-    };
-  }, [notes]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -43,168 +36,130 @@ export function BlogExplorer({
       if (!q) return true;
       return (
         note.title.toLowerCase().includes(q) ||
-        note.slug.toLowerCase().includes(q) ||
-        (note.summary?.toLowerCase().includes(q) ?? false)
+        (note.summary?.toLowerCase().includes(q) ?? false) ||
+        note.slug.toLowerCase().includes(q)
       );
     });
   }, [notes, query, filter]);
 
-  const filterPills: { id: FilterMode; label: string; count: number }[] = [
-    { id: "all", label: "All", count: counts.all },
-    { id: "series", label: "Series", count: counts.series },
-    { id: "standalone", label: "Standalone", count: counts.standalone },
+  const filters: { id: FilterMode; label: string }[] = [
+    { id: "all", label: "All" },
+    { id: "series", label: "Series" },
+    { id: "standalone", label: "Standalone" },
   ];
 
   return (
-    <div className="flex flex-col gap-8">
-      {/* Search & Filter Controls */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="relative w-full max-w-md">
+    <main id="top" className="flex flex-col pt-6 sm:pt-12">
+      <Reveal className="max-w-2xl">
+        <p className="text-sm font-medium text-primary">Writing &amp; Notes</p>
+        <h1 className="mt-4 font-display text-4xl font-normal tracking-[-0.03em] text-foreground sm:text-5xl">
+          Blog
+        </h1>
+        <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+          {totalNotes} study notes on Rust, linear algebra, C pointers, and Linux tooling — mostly in Chinese.
+        </p>
+      </Reveal>
+
+      <Hairline className="mt-12 mb-8" />
+
+      {/* Minimal Google Research Filter & Search Bar */}
+      <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div className="flex items-center gap-6 border-b border-border/80">
+          {filters.map((item) => {
+            const active = filter === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setFilter(item.id)}
+                className={cn(
+                  "relative cursor-pointer pb-2.5 text-sm transition-colors duration-200",
+                  active ? "font-medium text-foreground" : "text-muted-foreground hover:text-foreground",
+                )}
+              >
+                {item.label}
+                {active && (
+                  <motion.span
+                    layoutId="blog-tab-underline"
+                    transition={{ duration: 0.35, ease: DEEPMIND_EASE }}
+                    className="absolute inset-x-0 -bottom-px h-[2px] bg-primary"
+                  />
+                )}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="relative w-full sm:w-72">
           <Search
             aria-hidden
-            className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-muted-foreground"
+            className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground"
           />
           <input
-            type="search"
+            type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search notes..."
-            aria-label="Search notes"
-            className="h-11 w-full rounded-full border border-border/90 bg-card pr-10 pl-11 text-sm text-foreground shadow-xs transition-all placeholder:text-muted-foreground focus:border-primary/60 focus:ring-4 focus:ring-primary/10 focus:outline-none"
+            placeholder="Filter notes..."
+            aria-label="Filter notes"
+            className="h-10 w-full rounded-full border border-border bg-surface/60 pr-9 pl-10 text-sm text-foreground placeholder:text-muted-foreground outline-none transition-colors duration-200 focus:border-primary/60 focus:bg-background"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery("")}
-              aria-label="Clear search"
-              className="absolute top-1/2 right-3 inline-flex size-6 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-surface-high hover:text-foreground"
+              aria-label="Clear filter"
+              className="absolute top-1/2 right-2.5 -translate-y-1/2 cursor-pointer rounded-full p-1 text-muted-foreground hover:text-foreground"
             >
-              <X className="size-3.5" />
+              <X className="size-3.5" aria-hidden />
             </button>
           )}
         </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          {filterPills.map((pill) => {
-            const active = filter === pill.id;
-            return (
-              <button
-                key={pill.id}
-                type="button"
-                onClick={() => setFilter(pill.id)}
-                className={cn(
-                  "inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors",
-                  active
-                    ? "bg-primary-soft text-primary-soft-foreground"
-                    : "border border-border/80 bg-card text-muted-foreground hover:bg-surface-high hover:text-foreground",
-                )}
-              >
-                <span>{pill.label}</span>
-                <span
-                  className={cn(
-                    "font-mono text-xs",
-                    active
-                      ? "text-primary-soft-foreground/80"
-                      : "text-muted-foreground/70",
-                  )}
-                >
-                  {pill.count}
-                </span>
-              </button>
-            );
-          })}
-        </div>
       </div>
 
-      {/* Meta Count */}
-      <div className="flex items-center justify-between text-xs text-muted-foreground">
-        <span className="inline-flex items-center gap-1.5">
-          <BookOpen className="size-3.5 text-primary" aria-hidden />
-          Showing {filtered.length} of {notes.length} topics ({totalNotes} total notes)
-        </span>
-        {(query || filter !== "all") && (
-          <button
-            type="button"
-            onClick={() => {
-              setQuery("");
-              setFilter("all");
-            }}
-            className="cursor-pointer font-medium text-primary hover:underline"
-          >
-            Reset filters
-          </button>
-        )}
-      </div>
-
-      {/* Editorial Grid */}
       {filtered.length === 0 ? (
-        <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-border bg-surface/50 px-6 py-16 text-center">
-          <p className="font-display text-base font-semibold text-foreground">
-            No matching notes found
-          </p>
-          <p className="mt-1.5 max-w-sm text-sm text-muted-foreground">
-            Try a different keyword or switch back to all notes.
-          </p>
-          <button
-            type="button"
-            onClick={() => {
-              setQuery("");
-              setFilter("all");
-            }}
-            className="mt-5 cursor-pointer rounded-full bg-primary-soft px-4 py-2 text-sm font-medium text-primary-soft-foreground transition-colors hover:bg-primary/15"
-          >
-            Show all notes
-          </button>
+        <div className="py-16 text-center text-sm text-muted-foreground">
+          No notes matching &ldquo;{query}&rdquo;.
         </div>
       ) : (
-        <ul className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2">
-          {filtered.map((note) => {
-            const isSeries = note.childCount > 0;
-            const seriesTotal = note.childCount + 1;
-            return (
-              <li key={note.slug} lang="zh-CN" className="flex">
+        <ul className="divide-y divide-border border-y border-border">
+          {filtered.map((note, index) => (
+            <li key={note.slug} lang="zh-CN">
+              <Reveal delay={0.03 * index}>
                 <Link
                   href={`/blog/${note.slug}/`}
-                  className="group flex w-full flex-col justify-between rounded-2xl border border-border/80 bg-card p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:bg-surface/40 hover:shadow-md"
+                  className="group flex items-start justify-between gap-6 py-7 transition-colors duration-300 hover:bg-surface/55 sm:px-4"
                 >
-                  <div>
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex flex-wrap items-center gap-2.5">
-                        <time
-                          dateTime={note.updated}
-                          className="font-mono text-xs text-muted-foreground"
-                        >
-                          {note.formattedDate}
-                        </time>
-                        {isSeries && (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-primary-soft px-2.5 py-0.5 text-[11px] font-medium text-primary-soft-foreground">
-                            <Layers className="size-3" aria-hidden />
-                            Series · {seriesTotal} notes
-                          </span>
-                        )}
-                      </div>
-                      <ArrowUpRight
-                        aria-hidden
-                        className="size-4 shrink-0 text-muted-foreground/60 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary"
-                      />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-muted-foreground">
+                      <time dateTime={note.updated} className="tabular-nums">
+                        {note.formattedDate}
+                      </time>
+                      {note.childCount > 0 && (
+                        <>
+                          <span className="text-border">·</span>
+                          <span className="text-primary">Series ({note.childCount + 1})</span>
+                        </>
+                      )}
                     </div>
-
-                    <h2 className="mt-3.5 font-display text-lg font-semibold tracking-tight text-foreground transition-colors group-hover:text-primary sm:text-xl">
+                    <h2 className="mt-2 font-display text-xl font-medium tracking-[-0.015em] text-foreground transition-colors duration-200 group-hover:text-primary">
                       {note.title}
                     </h2>
-
                     {note.summary && (
-                      <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-muted-foreground">
+                      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
                         {note.summary}
                       </p>
                     )}
                   </div>
+                  <ArrowUpRight
+                    aria-hidden
+                    className="mt-1 size-5 shrink-0 text-muted-foreground/60 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary"
+                  />
                 </Link>
-              </li>
-            );
-          })}
+              </Reveal>
+            </li>
+          ))}
         </ul>
       )}
-    </div>
+    </main>
   );
 }

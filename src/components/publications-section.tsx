@@ -1,5 +1,6 @@
 "use client";
 
+import { Reveal } from "@/components/reveal";
 import { DATA } from "@/data/resume";
 import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { useState } from "react";
@@ -33,91 +34,70 @@ export function PublicationsSection() {
   }
 
   return (
-    <div className="flex flex-col gap-8">
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div className="flex flex-col gap-2">
-          <span className="font-mono text-xs font-medium uppercase tracking-widest text-primary">
-            Publications
-          </span>
-          <h2 className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-            Selected Papers
-          </h2>
-        </div>
+    <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+      <Reveal className="flex flex-col gap-4 lg:col-span-4">
+        <h2 className="font-display text-2xl font-normal tracking-[-0.02em] text-foreground sm:text-3xl">
+          Research
+        </h2>
+        <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
+          Publications and manuscripts in robotic manipulation and signal estimation.
+        </p>
         <a
           href={DATA.contact.orcid}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex w-fit items-center gap-1.5 rounded-full border border-border bg-card px-4 py-2 text-xs font-medium text-foreground transition-colors hover:bg-surface-high"
+          className="link-underline group inline-flex w-fit items-center gap-1 text-sm font-medium text-primary"
         >
-          ORCID Profile
-          <ArrowUpRight className="size-3.5 text-primary" aria-hidden />
+          View on ORCID
+          <ArrowUpRight
+            className="size-3.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            aria-hidden
+          />
         </a>
-      </div>
+      </Reveal>
 
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-        {DATA.publications.map((pub) => {
-          const isFirstAuthor = pub.authors.trim().startsWith("**Zhengyang Xie**");
+      <div className="divide-y divide-border border-y border-border lg:col-span-8">
+        {DATA.publications.map((pub, index) => {
           const isCopied = copiedTitle === pub.title;
-
           return (
-            <article
-              key={pub.title}
-              className="group flex flex-col justify-between gap-5 rounded-3xl border border-border bg-card p-6 transition-all duration-200 hover:border-input hover:shadow-md sm:p-7"
-            >
-              <div className="flex flex-col gap-3">
-                <div className="flex flex-wrap items-center gap-2">
-                  {pub.year ? (
-                    <span className="rounded-full bg-[#E6F4EA] px-2.5 py-0.5 font-mono text-xs font-medium text-[#137333] dark:bg-[#132A1E] dark:text-[#81C995]">
-                      PRCV {pub.year}
-                    </span>
-                  ) : (
-                    <span className="rounded-full bg-primary-soft px-2.5 py-0.5 text-xs font-medium text-primary-soft-foreground">
-                      {pub.venue}
-                    </span>
-                  )}
-                  {isFirstAuthor && (
-                    <span className="rounded-full bg-surface-high px-2.5 py-0.5 font-mono text-[11px] font-medium text-muted-foreground">
-                      First Author
-                    </span>
-                  )}
+            <Reveal key={pub.title} delay={0.05 * index}>
+              <article className="group flex flex-col gap-3 py-7 transition-colors duration-300 hover:bg-surface/55 sm:px-4">
+                <div className="flex items-center justify-between gap-4">
+                  <span className="font-mono text-xs text-muted-foreground tabular-nums">
+                    {pub.year ? `PRCV ${pub.year}` : pub.venue}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => copyBibtex(pub.title)}
+                    className="inline-flex cursor-pointer items-center gap-1.5 text-xs text-muted-foreground transition-colors duration-200 hover:text-foreground"
+                  >
+                    {isCopied ? (
+                      <>
+                        <Check className="size-3.5 text-primary" aria-hidden />
+                        <span className="text-primary">Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="size-3.5" aria-hidden />
+                        <span>BibTeX</span>
+                      </>
+                    )}
+                  </button>
                 </div>
 
-                <h3 className="font-display text-lg font-semibold leading-snug tracking-tight text-foreground">
+                <h3 className="font-display text-lg font-medium leading-snug tracking-[-0.015em] text-foreground sm:text-[19px]">
                   {pub.title}
                 </h3>
 
-                <div className="text-sm leading-relaxed text-muted-foreground [&_p]:m-0 [&_strong]:font-semibold [&_strong]:text-foreground">
+                <div className="text-sm leading-relaxed text-muted-foreground [&_p]:m-0 [&_strong]:font-medium [&_strong]:text-foreground">
                   <Markdown>{pub.authors}</Markdown>
                 </div>
 
                 {pub.year && (
-                  <p className="text-xs leading-relaxed text-muted-foreground italic">{pub.venue}</p>
+                  <p className="text-sm text-muted-foreground/90 italic">{pub.venue}</p>
                 )}
-              </div>
-
-              <div className="flex items-center justify-between border-t border-border/70 pt-4">
-                <span className="font-mono text-[11px] text-muted-foreground">
-                  {pub.year ? "CONFERENCE PAPER" : "JOURNAL MANUSCRIPT"}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => copyBibtex(pub.title)}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-foreground transition-colors hover:bg-surface-high"
-                >
-                  {isCopied ? (
-                    <>
-                      <Check className="size-3.5 text-[#34A853]" aria-hidden />
-                      Copied BibTeX
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="size-3.5 text-muted-foreground" aria-hidden />
-                      BibTeX
-                    </>
-                  )}
-                </button>
-              </div>
-            </article>
+              </article>
+            </Reveal>
           );
         })}
       </div>

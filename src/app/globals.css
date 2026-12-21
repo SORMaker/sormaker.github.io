@@ -39,88 +39,78 @@
 }
 
 :root {
-  --radius: 0.875rem;
+  --radius: 0.75rem;
   --background: #ffffff;
-  --foreground: #111318;
-  --surface: #f7f9fc;
-  --surface-high: #eef2f8;
+  --foreground: #202124;
+  --surface: #f8f9fa;
+  --surface-high: #f1f3f4;
   --card: #ffffff;
-  --card-foreground: #111318;
+  --card-foreground: #202124;
   --popover: #ffffff;
-  --popover-foreground: #111318;
+  --popover-foreground: #202124;
   --primary: #1a73e8;
   --primary-foreground: #ffffff;
   --primary-soft: #e8f0fe;
-  --primary-soft-foreground: #1558d6;
-  --secondary: #eef2f8;
-  --secondary-foreground: #111318;
-  --muted: #f7f9fc;
+  --primary-soft-foreground: #174ea6;
+  --secondary: #f1f3f4;
+  --secondary-foreground: #202124;
+  --muted: #f8f9fa;
   --muted-foreground: #5f6368;
-  --accent: #eef2f8;
-  --accent-foreground: #111318;
+  --accent: #f1f3f4;
+  --accent-foreground: #202124;
   --destructive: #d93025;
-  --border: #e3e7ee;
-  --input: #cfd6e2;
+  --border: #e8eaed;
+  --input: #dadce0;
   --ring: #1a73e8;
 }
 
 .dark {
-  --background: #0b0d10;
+  --background: #0e0f11;
   --foreground: #e8eaed;
-  --surface: #13161c;
-  --surface-high: #1c2029;
-  --card: #12151b;
+  --surface: #16181c;
+  --surface-high: #202329;
+  --card: #131519;
   --card-foreground: #e8eaed;
-  --popover: #161920;
+  --popover: #16181c;
   --popover-foreground: #e8eaed;
   --primary: #8ab4f8;
   --primary-foreground: #062e6f;
   --primary-soft: #17253d;
   --primary-soft-foreground: #aecbfa;
-  --secondary: #1c2029;
+  --secondary: #202329;
   --secondary-foreground: #e8eaed;
-  --muted: #13161c;
+  --muted: #16181c;
   --muted-foreground: #9aa0a6;
-  --accent: #1c2029;
+  --accent: #202329;
   --accent-foreground: #e8eaed;
   --destructive: #f28b82;
-  --border: #242934;
-  --input: #343b49;
+  --border: #262930;
+  --input: #363a42;
   --ring: #8ab4f8;
 }
 
 @layer utilities {
-  .bg-grid-pattern {
-    background-image:
-      linear-gradient(to right, color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px),
-      linear-gradient(to bottom, color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px);
-    background-size: 48px 48px;
+  /* Quiet animated underline that draws cleanly from left to right */
+  .link-underline {
+    position: relative;
   }
 
-  .gemini-text-gradient {
-    background-image: linear-gradient(110deg, #1a73e8 0%, #4285f4 38%, #0f9d58 72%, #1a73e8 100%);
-    background-size: 200% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+  .link-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 100%;
+    height: 1px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .dark .gemini-text-gradient {
-    background-image: linear-gradient(110deg, #8ab4f8 0%, #a8c7fa 40%, #81c995 75%, #8ab4f8 100%);
-  }
-
-  .gemini-aura {
-    background:
-      radial-gradient(60% 80% at 15% 15%, color-mix(in srgb, #4285f4 14%, transparent), transparent 70%),
-      radial-gradient(50% 70% at 85% 25%, color-mix(in srgb, #34a853 11%, transparent), transparent 70%),
-      radial-gradient(50% 60% at 50% 100%, color-mix(in srgb, #1a73e8 10%, transparent), transparent 70%);
-  }
-
-  .dark .gemini-aura {
-    background:
-      radial-gradient(60% 80% at 15% 15%, color-mix(in srgb, #4285f4 18%, transparent), transparent 70%),
-      radial-gradient(50% 70% at 85% 25%, color-mix(in srgb, #34a853 14%, transparent), transparent 70%),
-      radial-gradient(50% 60% at 50% 100%, color-mix(in srgb, #8ab4f8 12%, transparent), transparent 70%);
+  .link-underline:hover::after {
+    transform: scaleX(1);
+    transform-origin: left center;
   }
 }
 
@@ -174,7 +164,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 5.5rem;
   }
 
   * {
@@ -183,6 +173,7 @@
 
   body {
     @apply bg-background text-foreground selection:bg-primary-soft selection:text-primary-soft-foreground;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
   h1,
@@ -206,15 +197,15 @@
   }
 
   .prose h1 {
-    @apply text-2xl! font-semibold! tracking-tight! leading-tight! text-foreground!;
+    @apply text-2xl! font-medium! tracking-tight! leading-tight! text-foreground!;
   }
 
   .prose h2 {
-    @apply text-xl! font-semibold! tracking-tight! leading-tight! text-foreground!;
+    @apply text-xl! font-medium! tracking-tight! leading-tight! text-foreground!;
   }
 
   .prose h3 {
-    @apply text-lg! font-semibold! tracking-tight! leading-tight! text-foreground!;
+    @apply text-lg! font-medium! tracking-tight! leading-tight! text-foreground!;
   }
 
   .prose h4,
@@ -224,15 +215,15 @@
   }
 
   .prose a {
-    @apply text-primary no-underline hover:underline underline-offset-4 font-medium;
+    @apply text-primary no-underline hover:underline underline-offset-4 font-normal;
   }
 
   .prose strong {
-    @apply font-semibold text-foreground;
+    @apply font-medium text-foreground;
   }
 
   .prose blockquote {
-    @apply border-l-3 border-primary! bg-surface pl-4 py-3 pr-4 not-italic text-muted-foreground rounded-r-xl rounded-l-none;
+    @apply border-l-2 border-primary! bg-surface pl-4 py-3 pr-4 not-italic text-muted-foreground rounded-r-lg rounded-l-none;
   }
 
   .prose blockquote p {

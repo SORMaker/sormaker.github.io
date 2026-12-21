@@ -114,13 +114,13 @@ export function CommandPalette({
         onSelect: () => navigate("/"),
       },
       {
-        id: "nav-stack",
+        id: "nav-about",
         group: "Navigation",
-        label: "Research Stack",
-        subtitle: "Embodied AI, VLA & control stack",
-        keywords: "research stack skills tools vla robot",
+        label: "About & Education",
+        subtitle: "Background, SUSTech & Donghua",
+        keywords: "about education background sustech donghua",
         icon: Layers,
-        onSelect: () => navigate("/#stack"),
+        onSelect: () => navigate("/#about"),
       },
       {
         id: "nav-publications",
@@ -317,18 +317,8 @@ export function CommandPalette({
             exit={{ opacity: 0, scale: 0.97, y: -8 }}
             transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xl overflow-hidden rounded-3xl border border-border/90 bg-card/95 shadow-2xl shadow-foreground/5 backdrop-blur-xl"
+            className="w-full max-w-xl overflow-hidden rounded-2xl border border-border bg-card/95 shadow-2xl shadow-foreground/5 backdrop-blur-xl"
           >
-            {/* Top Google-inspired subtle accent bar */}
-            <div
-              aria-hidden
-              className="h-[2px] w-full"
-              style={{
-                background:
-                  "linear-gradient(to right, #4285F4, #EA4335, #FBBC04, #34A853)",
-              }}
-            />
-
             {/* Search Input */}
             <div className="flex items-center gap-3 border-b border-border/80 px-4 py-3.5 sm:px-5">
               <Search className="size-4 shrink-0 text-primary" aria-hidden />
