@@ -57,9 +57,9 @@ export function ResearchHero() {
         </defs>
 
         <g filter="url(#graphite-journey)">
-          {/* Arrow 1: hugs MCU chip with gentle breathing room -> curves up-right to Neural Network */}
+          {/* Arrow 1: hugs MCU chip with gentle breathing room -> curves up-right to Transformer/Algorithm */}
           <motion.path
-            d="M 432 316 C 402 316, 396 286, 412 254 C 428 220, 474 206, 510 192 C 526 186, 538 176, 548 168"
+            d="M 448 314 C 422 312, 418 282, 434 252 C 450 222, 492 206, 526 192 C 542 185, 554 176, 566 168"
             stroke="currentColor"
             strokeWidth="1.35"
             strokeLinecap="round"
@@ -68,7 +68,7 @@ export function ResearchHero() {
             transition={{ duration: 0.95, delay: 0.2, ease: DEEPMIND_EASE }}
           />
           <motion.path
-            d="M 433 317 C 403 317, 397 287, 413 255 C 429 221, 475 207, 511 193 C 527 187, 539 177, 549 169"
+            d="M 449 315 C 423 313, 419 283, 435 253 C 451 223, 493 207, 527 193 C 543 186, 555 177, 567 169"
             stroke="currentColor"
             strokeWidth="0.6"
             strokeOpacity="0.42"
@@ -78,7 +78,7 @@ export function ResearchHero() {
             transition={{ duration: 0.95, delay: 0.23, ease: DEEPMIND_EASE }}
           />
           <motion.path
-            d="M 534 168 C 539 168.5, 544 168.2, 549 167.5 C 546 172, 543.5 176.5, 541.5 181"
+            d="M 552 168 C 557 168.5, 562 168.2, 567 167.5 C 564 172, 561.5 176.5, 559.5 181"
             stroke="currentColor"
             strokeWidth="1.35"
             strokeLinecap="round"
@@ -88,9 +88,9 @@ export function ResearchHero() {
             transition={{ duration: 0.3, delay: 1.05 }}
           />
 
-          {/* Arrow 2: airy breathing room off Neural Network -> loop-de-loop -> breathing room before Robotic Hand */}
+          {/* Arrow 2: clean breathing gap off middle object -> loop-de-loop -> clean gap before Robotic Hand */}
           <motion.path
-            d="M 704 82 C 736 58, 772 48, 798 56 C 818 62, 816 84, 794 84 C 772 84, 768 56, 800 50 C 832 45, 862 72, 894 88"
+            d="M 738 86 C 770 58, 808 46, 838 56 C 858 63, 856 86, 834 86 C 812 86, 808 56, 840 50 C 874 44, 912 72, 944 92"
             stroke="currentColor"
             strokeWidth="1.35"
             strokeLinecap="round"
@@ -99,7 +99,7 @@ export function ResearchHero() {
             transition={{ duration: 1.1, delay: 0.75, ease: DEEPMIND_EASE }}
           />
           <motion.path
-            d="M 705 83 C 737 59, 773 49, 799 57 C 819 63, 817 85, 795 85 C 773 85, 769 57, 801 51 C 833 46, 863 73, 895 89"
+            d="M 739 87 C 771 59, 809 47, 839 57 C 859 64, 857 87, 835 87 C 813 87, 809 57, 841 51 C 875 45, 913 73, 945 93"
             stroke="currentColor"
             strokeWidth="0.6"
             strokeOpacity="0.42"
@@ -109,7 +109,7 @@ export function ResearchHero() {
             transition={{ duration: 1.1, delay: 0.78, ease: DEEPMIND_EASE }}
           />
           <motion.path
-            d="M 882 79 C 886 82.5, 890.5 85.5, 895 88.5 C 889.5 90, 884.5 91.5, 879.5 92.5"
+            d="M 932 82 C 936 86, 940.5 89, 945 92.5 C 939.5 94, 934.5 95.5, 929.5 96.5"
             stroke="currentColor"
             strokeWidth="1.35"
             strokeLinecap="round"
