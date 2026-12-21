@@ -43,6 +43,7 @@ export const DATA = {
   contact: {
     email: "xiezy3@gmail.com",
     github: "https://github.com/SORMaker",
+    orcid: "https://orcid.org/0009-0009-1679-2392",
   },
   education: [
     {
