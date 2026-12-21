@@ -26,7 +26,7 @@ export type Honor = {
 };
 
 export const DATA = {
-  name: "Zhengyang Xie",
+  name: "XIE Zhengyang",
   initials: "ZX",
   url: "https://sormaker.github.io",
   description:
