@@ -132,25 +132,25 @@ export function ResearchHero() {
           Learning,
         </motion.h1>
 
-        {/* Stage 2: 3D Neural Network Sculpture */}
+        {/* Stage 2: Airy 3-Layer Transformer Architecture */}
         <motion.div
           style={{ y: vlnY }}
           initial={{ opacity: 0, scale: 0.92, y: 14 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.75, delay: 0.16, ease: DEEPMIND_EASE }}
-          className="relative hidden items-center justify-center md:col-span-3 md:flex lg:col-span-3 lg:translate-y-4"
+          className="relative hidden items-center justify-center md:col-span-3 md:flex lg:col-span-3 lg:-translate-x-8 lg:translate-y-4"
         >
           <img
-            src="/hero/neural-net.png"
-            alt="3D neural network architecture"
-            className="h-24 w-auto select-none object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.07)] lg:h-28 dark:drop-shadow-[0_12px_24px_rgba(0,0,0,0.45)]"
+            src="/hero/transformer.png"
+            alt="3D Transformer attention layers architecture"
+            className="h-36 w-auto select-none object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.07)] lg:h-44 dark:drop-shadow-[0_12px_24px_rgba(0,0,0,0.45)]"
           />
           <motion.span
             aria-hidden
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
             transition={{ duration: 0.4, delay: 0.55, ease: DEEPMIND_EASE }}
-            className="absolute right-4 bottom-0 size-2.5 rounded-full bg-[#FBBC04]"
+            className="absolute right-6 bottom-0 size-2.5 rounded-full bg-[#FBBC04]"
           />
         </motion.div>
 
