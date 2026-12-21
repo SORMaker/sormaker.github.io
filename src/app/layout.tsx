@@ -3,6 +3,7 @@ import Navbar from "@/components/navbar";
 import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { DATA } from "@/data/resume";
+import { getAllNotes } from "@/lib/notes";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
@@ -45,11 +46,18 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const noteIndex = getAllNotes().map((n) => ({
+    slug: n.slug,
+    title: n.title,
+    updated: n.updated,
+    parent: n.parent,
+  }));
+
   return (
     <html lang="en" suppressHydrationWarning>
       <body
         className={cn(
-          "min-h-screen bg-background font-sans antialiased flex flex-col",
+          "min-h-screen bg-background font-sans antialiased flex flex-col overflow-x-clip",
           inter.variable,
           plusJakartaSans.variable,
           jetbrainsMono.variable,
@@ -57,8 +65,8 @@ export default function RootLayout({
       >
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
           <TooltipProvider delayDuration={150}>
-            <Navbar />
-            <div className="mx-auto w-full max-w-5xl flex-1 px-6 py-12 sm:px-8 sm:py-16 lg:py-20">
+            <Navbar notes={noteIndex} />
+            <div className="mx-auto w-full max-w-6xl flex-1 px-5 py-8 sm:px-8 sm:py-12 lg:py-16">
               {children}
             </div>
             <Footer />

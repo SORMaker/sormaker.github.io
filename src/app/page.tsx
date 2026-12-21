@@ -1,229 +1,147 @@
 /* eslint-disable @next/next/no-img-element */
+import { HeroKinematics } from "@/components/hero-kinematics";
 import { Icons } from "@/components/icons";
 import BlurFade from "@/components/magicui/blur-fade";
+import { PublicationsSection } from "@/components/publications-section";
+import { ResearchStack } from "@/components/research-stack";
 import ContactSection from "@/components/section/contact-section";
 import HonorsSection from "@/components/section/honors-section";
 import ProjectsSection from "@/components/section/projects-section";
 import { DATA } from "@/data/resume";
+import { getAllNotes } from "@/lib/notes";
 import { ArrowRight, ArrowUpRight, Mail } from "lucide-react";
 import Link from "next/link";
-import Markdown from "react-markdown";
-
-const RESEARCH_AREAS = ["Robot Learning", "VLA Policies", "Manipulation", "Control & Embedded"];
 
 export default function Page() {
+  const noteCount = getAllNotes().length;
+
+  const metrics = [
+    { value: "2nd / 5th", label: "TRON Camp 2026", detail: "Table Clearing & Overall (TRON2)" },
+    { value: "2× 1st", label: "National Prizes", detail: "Smart Car (3rd) & NUEDC" },
+    { value: "PRCV '25", label: "Research", detail: "Co-author + 1st-Author Under Revision" },
+    { value: `${noteCount}`, label: "Study Notes", detail: "Rust, Linear Algebra & Systems" },
+  ];
+
   return (
-    <main className="flex flex-col gap-20 sm:gap-24">
-      {/* Hero */}
-      <section
-        id="hero"
-        className="grid grid-cols-1 items-center gap-10 border-b border-border pb-14 md:grid-cols-12 md:pb-16"
-      >
-        <div className="order-2 flex flex-col items-start gap-5 md:order-1 md:col-span-8">
-          <BlurFade delay={0.02}>
-            <span className="inline-flex items-center gap-2 rounded-full bg-primary-soft px-3.5 py-1 text-xs font-medium text-primary-soft-foreground">
-              <span className="size-1.5 rounded-full bg-primary" aria-hidden />
-              Open to Embodied AI &amp; VLA Internships
-            </span>
-          </BlurFade>
+    <main id="top" className="flex flex-col gap-20 sm:gap-28">
+      {/* Flagship Hero Theater */}
+      <section className="relative overflow-hidden rounded-[2rem] border border-border bg-card p-6 sm:p-10 lg:p-12">
+        <div className="bg-grid-pattern pointer-events-none absolute inset-0 opacity-60 mask-[radial-gradient(ellipse_at_top_right,black_30%,transparent_75%)]" />
 
-          <BlurFade delay={0.05}>
-            <h1 className="font-display text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-[52px] lg:leading-[1.08]">
-              {DATA.name}
-            </h1>
-          </BlurFade>
+        <div className="relative z-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+          {/* Left: Editorial Identity & CTAs */}
+          <div className="flex flex-col items-start gap-6 lg:col-span-7">
+            <BlurFade delay={0.02}>
+              <div className="inline-flex items-center gap-3 rounded-full border border-border bg-background/90 py-1 pr-3.5 pl-1.5 shadow-xs backdrop-blur-md">
+                <img
+                  src={DATA.avatarUrl}
+                  alt={DATA.name}
+                  className="size-7 rounded-full border border-border object-cover"
+                />
+                <span className="flex items-center gap-1.5 text-xs font-medium text-foreground">
+                  <span className="size-1.5 rounded-full bg-[#34A853]" aria-hidden />
+                  SUSTech M.Eng. · Open to Embodied AI &amp; VLA Internships
+                </span>
+              </div>
+            </BlurFade>
 
-          <BlurFade delay={0.08}>
-            <p className="max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
-              {DATA.description}
+            <BlurFade delay={0.05}>
+              <h1 className="font-display text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-[58px] lg:leading-[1.06]">
+                {DATA.name}
+                <span className="mt-2 block text-2xl font-medium tracking-tight sm:text-3xl lg:text-[34px]">
+                  <span className="gemini-text-gradient">Embodied AI &amp; Robot Learning</span>
+                </span>
+              </h1>
+            </BlurFade>
+
+            <BlurFade delay={0.08}>
+              <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+                Teaching robots to manipulate the physical world — bridging bare-metal control systems, spatial
+                perception, and multi-task Vision-Language-Action policies.
+              </p>
+            </BlurFade>
+
+            <BlurFade delay={0.11}>
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <a
+                  href={`mailto:${DATA.contact.email}`}
+                  className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground shadow-xs transition-opacity hover:opacity-90"
+                >
+                  <Mail className="size-4" aria-hidden />
+                  Get in touch
+                </a>
+                <Link
+                  href="/blog/"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-surface-high"
+                >
+                  Explore {noteCount} Notes
+                  <ArrowRight className="size-4" aria-hidden />
+                </Link>
+                <a
+                  href={DATA.contact.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-surface-high hover:text-foreground"
+                >
+                  <Icons.github className="size-4" aria-hidden />
+                  GitHub
+                  <ArrowUpRight className="size-3.5" aria-hidden />
+                </a>
+              </div>
+            </BlurFade>
+          </div>
+
+          {/* Right: Live Interactive 2-DOF Kinematics & VLA Trajectory Canvas */}
+          <BlurFade delay={0.08} className="lg:col-span-5">
+            <HeroKinematics />
+            <p className="mt-2.5 text-center font-mono text-[11px] text-muted-foreground">
+              Interactive 2-DOF inverse kinematics · move cursor over canvas to teleoperate
             </p>
-          </BlurFade>
-
-          <BlurFade delay={0.11}>
-            <div className="mt-1 flex flex-wrap items-center gap-3">
-              <a
-                href={`mailto:${DATA.contact.email}`}
-                className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
-              >
-                <Mail className="size-4" aria-hidden />
-                Get in touch
-              </a>
-              <Link
-                href="/blog/"
-                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-surface-high"
-              >
-                Read Blog
-                <ArrowRight className="size-4" aria-hidden />
-              </Link>
-              <a
-                href={DATA.contact.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-surface-high hover:text-foreground"
-              >
-                <Icons.github className="size-4" aria-hidden />
-                GitHub
-                <ArrowUpRight className="size-3.5" aria-hidden />
-              </a>
-              <a
-                href={DATA.contact.orcid}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 rounded-full px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-surface-high hover:text-foreground"
-              >
-                ORCID
-                <ArrowUpRight className="size-3.5" aria-hidden />
-              </a>
-            </div>
           </BlurFade>
         </div>
 
-        <BlurFade delay={0.06} className="order-1 flex md:order-2 md:col-span-4 md:justify-end">
-          <div className="relative size-32 overflow-hidden rounded-3xl border border-border bg-surface shadow-xs sm:size-40 md:size-48">
-            <img
-              src={DATA.avatarUrl}
-              alt={DATA.name}
-              className="size-full object-cover"
-            />
-          </div>
-        </BlurFade>
-      </section>
-
-      {/* About */}
-      <section id="about" className="grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-10">
-        <BlurFade delay={0.04} className="flex flex-col gap-4 md:col-span-4">
-          <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground">
-            About
-          </h2>
-          <div className="flex flex-wrap gap-1.5">
-            {RESEARCH_AREAS.map((area) => (
-              <span
-                key={area}
-                className="rounded-full bg-surface-high px-3 py-1 text-xs font-medium text-muted-foreground"
+        {/* Bottom Telemetry Bento Strip */}
+        <BlurFade delay={0.14}>
+          <div className="relative z-10 mt-10 grid grid-cols-2 gap-3 border-t border-border/80 pt-8 lg:grid-cols-4">
+            {metrics.map((m) => (
+              <div
+                key={m.label}
+                className="flex flex-col gap-1 rounded-2xl border border-border/70 bg-surface/70 p-4"
               >
-                {area}
-              </span>
+                <span className="font-display text-2xl font-semibold tracking-tight text-foreground sm:text-[26px]">
+                  {m.value}
+                </span>
+                <span className="text-xs font-semibold text-primary">{m.label}</span>
+                <span className="text-xs text-muted-foreground">{m.detail}</span>
+              </div>
             ))}
           </div>
         </BlurFade>
-
-        <BlurFade delay={0.08} className="md:col-span-8">
-          <div className="prose max-w-none text-[15.5px] leading-7 text-pretty text-muted-foreground dark:prose-invert">
-            <Markdown>{DATA.summary}</Markdown>
-          </div>
-        </BlurFade>
       </section>
 
-      {/* Education */}
-      <section id="education" className="grid grid-cols-1 gap-8 border-t border-border pt-16 md:grid-cols-12 md:gap-10">
-        <BlurFade delay={0.04} className="md:col-span-4">
-          <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground">
-            Education
-          </h2>
-        </BlurFade>
-
-        <div className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card md:col-span-8">
-          {DATA.education.map((education, index) => (
-            <BlurFade key={education.school} delay={0.06 + index * 0.04}>
-              <a
-                href={education.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center justify-between gap-4 p-5 transition-colors hover:bg-surface/80 sm:p-6"
-              >
-                <div className="flex min-w-0 flex-1 items-center gap-4">
-                  <div className="flex size-11 flex-none items-center justify-center overflow-hidden rounded-xl border border-border bg-background p-1.5">
-                    <img
-                      src={education.logoUrl}
-                      alt=""
-                      className="size-full object-contain"
-                    />
-                  </div>
-                  <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                    <div className="flex items-center gap-1.5 font-display text-[15px] font-semibold text-foreground transition-colors group-hover:text-primary">
-                      <span className="truncate">{education.school}</span>
-                      <ArrowUpRight
-                        aria-hidden
-                        className="size-3.5 shrink-0 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary"
-                      />
-                    </div>
-                    <div className="text-sm text-muted-foreground">{education.degree}</div>
-                  </div>
-                </div>
-                <div className="hidden flex-none font-mono text-xs text-muted-foreground tabular-nums sm:block">
-                  {education.start} — {education.end}
-                </div>
-              </a>
-            </BlurFade>
-          ))}
-        </div>
+      {/* Interactive Research Stack (Control -> Vision -> VLA) */}
+      <section id="stack">
+        <ResearchStack />
       </section>
 
-      {/* Publications */}
-      <section
-        id="publications"
-        className="grid grid-cols-1 gap-8 border-t border-border pt-16 md:grid-cols-12 md:gap-10"
-      >
-        <BlurFade delay={0.04} className="flex flex-col gap-3 md:col-span-4">
-          <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground">
-            Publications
-          </h2>
-          <a
-            href={DATA.contact.orcid}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex w-fit items-center gap-1 text-sm font-medium text-primary hover:underline underline-offset-4"
-          >
-            View ORCID profile
-            <ArrowUpRight className="size-3.5" aria-hidden />
-          </a>
-        </BlurFade>
-
-        <div className="divide-y divide-border border-y border-border md:col-span-8">
-          {DATA.publications.map((publication, index) => (
-            <BlurFade key={publication.title} delay={0.06 + index * 0.05}>
-              <article className="flex flex-col gap-2.5 py-6 first:pt-5 last:pb-5">
-                <div className="flex flex-wrap items-center gap-2">
-                  {publication.year ? (
-                    <span className="rounded-full bg-surface-high px-2.5 py-0.5 font-mono text-xs font-medium text-muted-foreground tabular-nums">
-                      {publication.year}
-                    </span>
-                  ) : (
-                    <span className="rounded-full bg-primary-soft px-2.5 py-0.5 text-xs font-medium text-primary-soft-foreground">
-                      {publication.venue}
-                    </span>
-                  )}
-                </div>
-                <h3 className="font-display text-base font-semibold leading-snug text-foreground sm:text-[17px]">
-                  {publication.title}
-                </h3>
-                <div className="text-sm leading-relaxed text-muted-foreground [&_p]:m-0 [&_strong]:font-semibold [&_strong]:text-foreground">
-                  <Markdown>{publication.authors}</Markdown>
-                </div>
-                {publication.year && (
-                  <p className="text-sm text-muted-foreground italic">{publication.venue}</p>
-                )}
-              </article>
-            </BlurFade>
-          ))}
-        </div>
+      {/* Flagship Projects Showcase */}
+      <section id="projects">
+        <ProjectsSection />
       </section>
 
-      {/* Projects */}
-      <section id="projects" className="border-t border-border pt-16">
-        <ProjectsSection delay={0.04} />
+      {/* Academic Publications with One-Click BibTeX */}
+      <section id="publications">
+        <PublicationsSection />
       </section>
 
-      {/* Honors */}
-      <section id="honors" className="border-t border-border pt-16">
+      {/* Education & Honors Bento */}
+      <section id="honors">
         <HonorsSection />
       </section>
 
-      {/* Contact */}
-      <section id="contact" className="pt-4">
-        <BlurFade delay={0.06}>
-          <ContactSection />
-        </BlurFade>
+      {/* Contact Aura Card */}
+      <section id="contact">
+        <ContactSection />
       </section>
     </main>
   );

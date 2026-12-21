@@ -9,7 +9,7 @@ export function ProjectCard({ project }: { project: Project }) {
   const { title, href, dates, description, technologies, image, imageAlt, imageFit, video } = project;
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-200 hover:border-input hover:shadow-md">
+    <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card transition-all duration-300 hover:-translate-y-0.5 hover:border-input hover:shadow-md">
       <a
         href={href}
         target="_blank"
@@ -33,7 +33,7 @@ export function ProjectCard({ project }: { project: Project }) {
             alt={imageAlt ?? title}
             loading="lazy"
             className={cn(
-              "size-full transition-transform duration-300 group-hover:scale-[1.02]",
+              "size-full transition-transform duration-500 group-hover:scale-[1.03]",
               imageFit === "contain" ? "object-contain p-2" : "object-cover",
             )}
           />
@@ -42,7 +42,7 @@ export function ProjectCard({ project }: { project: Project }) {
 
       <div className="flex flex-1 flex-col gap-3.5 p-6">
         <div className="flex items-center justify-between gap-3">
-          <time className="font-mono text-xs text-muted-foreground tabular-nums">{dates}</time>
+          <time className="font-mono text-[11px] text-muted-foreground tabular-nums">{dates}</time>
           <a
             href={href}
             target="_blank"
@@ -51,7 +51,7 @@ export function ProjectCard({ project }: { project: Project }) {
             className="inline-flex items-center gap-1 text-xs font-medium text-primary transition-colors hover:underline underline-offset-4"
           >
             <Icons.github className="size-3.5" aria-hidden />
-            Source
+            Code
             <ArrowUpRight className="size-3.5" aria-hidden />
           </a>
         </div>
@@ -67,7 +67,7 @@ export function ProjectCard({ project }: { project: Project }) {
           </a>
         </h3>
 
-        <div className="prose max-w-none flex-1 text-sm leading-relaxed text-pretty text-muted-foreground dark:prose-invert [&_p]:m-0">
+        <div className="prose max-w-none flex-1 text-xs leading-relaxed text-pretty text-muted-foreground sm:text-[13.5px] dark:prose-invert [&_p]:m-0">
           <Markdown>{description}</Markdown>
         </div>
 
@@ -75,7 +75,7 @@ export function ProjectCard({ project }: { project: Project }) {
           {technologies.map((tag) => (
             <span
               key={tag}
-              className="rounded-full bg-surface-high px-2.5 py-0.5 text-xs font-medium text-muted-foreground"
+              className="rounded-full bg-surface-high px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground"
             >
               {tag}
             </span>
