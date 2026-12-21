@@ -1,7 +1,7 @@
 "use client";
 
 import { DATA } from "@/data/resume";
-import { cn } from "@/lib/utils";
+import { cn, copyToClipboard } from "@/lib/utils";
 import {
   ArrowRight,
   Award,
@@ -191,7 +191,7 @@ export function CommandPalette({
         keywords: "copy email mail address contact",
         icon: copiedEmail ? Check : Copy,
         onSelect: () => {
-          void navigator.clipboard?.writeText(DATA.contact.email);
+          void copyToClipboard(DATA.contact.email);
           setCopiedEmail(true);
           window.setTimeout(() => {
             setCopiedEmail(false);

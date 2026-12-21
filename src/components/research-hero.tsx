@@ -77,16 +77,17 @@ export function ResearchHero() {
     const tf = rel(t);
     const hand = rel(h);
 
-    // Arrow 1: hugs left rim of MCU -> glides cleanly to lower-left of Neural Network with 16px breathing room
-    const a1StartX = mcu.left + mcu.w * 0.14;
-    const a1StartY = mcu.bottom - mcu.h * 0.14;
-    const a1EndX = tf.left - 16;
-    const a1EndY = tf.top + tf.h * 0.68;
+    // Arrow 1: starts with breathing room above MCU top-left -> hooks gently right with breathing room before scratch paper
+    const a1StartX = mcu.left + mcu.w * 0.22;
+    const a1StartY = mcu.top - 10;
+    const a1EndX = tf.left - 18;
+    const a1EndY = tf.top + tf.h * 0.66;
 
-    const a1C1X = mcu.left - Math.min(34, mcu.w * 0.3);
-    const a1C1Y = mcu.bottom - mcu.h * 0.25;
-    const a1C2X = mcu.left - 6;
-    const a1C2Y = a1EndY + 26;
+    const a1Dy = Math.max(40, a1StartY - a1EndY);
+    const a1C1X = a1StartX - 2;
+    const a1C1Y = a1StartY - a1Dy * 0.62;
+    const a1C2X = a1StartX + (a1EndX - a1StartX) * 0.42;
+    const a1C2Y = a1EndY - 8;
 
     const arrow1 = `M ${a1StartX.toFixed(1)} ${a1StartY.toFixed(1)} C ${a1C1X.toFixed(1)} ${a1C1Y.toFixed(1)}, ${a1C2X.toFixed(1)} ${a1C2Y.toFixed(1)}, ${a1EndX.toFixed(1)} ${a1EndY.toFixed(1)}`;
     const a1Angle = Math.atan2(a1EndY - a1C2Y, a1EndX - a1C2X);
@@ -242,7 +243,7 @@ export function ResearchHero() {
           Learning,
         </motion.h1>
 
-        {/* Stage 2: Hand-Drawn Colored-Pencil Neural Network */}
+        {/* Stage 2: Folded Handwritten Flow-Matching VLA Scratch Paper */}
         <motion.div
           style={{ y: tfY }}
           initial={{ opacity: 0, scale: 0.94, y: 12 }}
@@ -252,10 +253,10 @@ export function ResearchHero() {
         >
           <img
             ref={tfRef}
-            src="/hero/neural-sketch.png"
-            alt="Hand-drawn colored-pencil neural network"
+            src="/hero/vla-scratch-paper.png"
+            alt="Folded handwritten Flow-Matching VLA lab scratch paper"
             onLoad={computePaths}
-            className="h-24 w-auto select-none object-contain sm:h-28 lg:h-32 dark:brightness-110"
+            className="h-28 w-auto select-none object-contain drop-shadow-[0_8px_18px_rgba(0,0,0,0.06)] sm:h-32 lg:h-36 dark:drop-shadow-[0_12px_24px_rgba(0,0,0,0.4)]"
           />
           <motion.span
             aria-hidden

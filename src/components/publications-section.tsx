@@ -1,14 +1,15 @@
 "use client";
 
 import { DATA } from "@/data/resume";
+import { copyToClipboard } from "@/lib/utils";
 import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { useState } from "react";
 import Markdown from "react-markdown";
 
 const BIBTEX_MAP: Record<string, string> = {
-  "Global Exponential Frequency Estimation for Discrete-time Multi-tone Sinusoidal Signals with an Unknown Bias": `@article{xie2026frequency,
-  title={Global Exponential Frequency Estimation for Discrete-time Multi-tone Sinusoidal Signals with an Unknown Bias},
-  author={Xie, Zhengyang and Liu, Tao},
+  "Exponential Frequency Estimation for Discrete-time Multi-tone Sinusoidal Signals with an Unknown Bias": `@article{xie2026frequency,
+  title={Exponential Frequency Estimation for Discrete-time Multi-tone Sinusoidal Signals with an Unknown Bias},
+  author={Xie, Zhengyang and Li, Peng and Liu, Tao},
   note={Under revision},
   year={2026}
 }`,
@@ -27,7 +28,7 @@ export function PublicationsSection() {
   async function copyBibtex(title: string) {
     const bib = BIBTEX_MAP[title];
     if (!bib) return;
-    await navigator.clipboard.writeText(bib);
+    await copyToClipboard(bib);
     setCopiedTitle(title);
     setTimeout(() => setCopiedTitle((prev) => (prev === title ? null : prev)), 2000);
   }

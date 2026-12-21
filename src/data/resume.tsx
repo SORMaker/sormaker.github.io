@@ -164,8 +164,8 @@ export const DATA = {
   publications: [
     {
       title:
-        "Global Exponential Frequency Estimation for Discrete-time Multi-tone Sinusoidal Signals with an Unknown Bias",
-      authors: "**Zhengyang Xie**, Tao Liu",
+        "Exponential Frequency Estimation for Discrete-time Multi-tone Sinusoidal Signals with an Unknown Bias",
+      authors: "**Zhengyang Xie**, Peng Li, Tao Liu",
       venue: "Under revision",
       year: "",
     },

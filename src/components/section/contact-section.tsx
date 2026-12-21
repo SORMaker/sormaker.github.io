@@ -1,6 +1,7 @@
 "use client";
 
 import { DATA } from "@/data/resume";
+import { copyToClipboard } from "@/lib/utils";
 import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { useState } from "react";
 
@@ -8,7 +9,7 @@ export default function ContactSection() {
   const [copied, setCopied] = useState(false);
 
   async function copyEmail() {
-    await navigator.clipboard.writeText(DATA.contact.email);
+    await copyToClipboard(DATA.contact.email);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   }
