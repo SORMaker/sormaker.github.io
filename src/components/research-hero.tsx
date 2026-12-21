@@ -103,7 +103,7 @@ export function ResearchHero() {
           Learning,
         </motion.h1>
 
-        {/* Stage 2: VLN 3D Spatial Navigation Cube */}
+        {/* Stage 2: 3D Neural Network Sculpture */}
         <motion.div
           style={{ y: vlnY }}
           initial={{ opacity: 0, scale: 0.92, y: 14 }}
@@ -112,8 +112,8 @@ export function ResearchHero() {
           className="relative hidden items-center justify-center md:col-span-3 md:flex lg:col-span-3 lg:translate-y-4"
         >
           <img
-            src="/hero/vln-spatial.png"
-            alt="Vision-and-Language Navigation 3D spatial path"
+            src="/hero/neural-net.png"
+            alt="3D neural network architecture"
             className="h-24 w-auto select-none object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.07)] lg:h-28 dark:drop-shadow-[0_12px_24px_rgba(0,0,0,0.45)]"
           />
           <motion.span
@@ -121,7 +121,7 @@ export function ResearchHero() {
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
             transition={{ duration: 0.4, delay: 0.55, ease: DEEPMIND_EASE }}
-            className="absolute right-6 bottom-1 size-2.5 rounded-full bg-[#FBBC04]"
+            className="absolute right-4 bottom-0 size-2.5 rounded-full bg-[#FBBC04]"
           />
         </motion.div>
 
