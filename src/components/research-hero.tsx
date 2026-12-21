@@ -77,11 +77,11 @@ export function ResearchHero() {
     const tf = rel(t);
     const hand = rel(h);
 
-    // Arrow 1: hugs left rim of MCU -> glides cleanly to left side of Transformer with 16px breathing room
+    // Arrow 1: hugs left rim of MCU -> glides cleanly to lower-left of Neural Network with 16px breathing room
     const a1StartX = mcu.left + mcu.w * 0.14;
     const a1StartY = mcu.bottom - mcu.h * 0.14;
     const a1EndX = tf.left - 16;
-    const a1EndY = tf.top + tf.h * 0.62;
+    const a1EndY = tf.top + tf.h * 0.68;
 
     const a1C1X = mcu.left - Math.min(34, mcu.w * 0.3);
     const a1C1Y = mcu.bottom - mcu.h * 0.25;
@@ -92,9 +92,9 @@ export function ResearchHero() {
     const a1Angle = Math.atan2(a1EndY - a1C2Y, a1EndX - a1C2X);
     const arrow1Head = makeArrowHead(a1EndX, a1EndY, a1Angle);
 
-    // Arrow 2: 18px off Transformer top-right -> centered loop-de-loop -> 18px before Robotic Hand
+    // Arrow 2: 18px off Neural Network right -> centered loop-de-loop -> 18px before Robotic Hand
     const a2StartX = tf.right + 18;
-    const a2StartY = tf.top + tf.h * 0.24;
+    const a2StartY = tf.top + tf.h * 0.34;
     const a2EndX = hand.left - 18;
     const a2EndY = hand.top + hand.h * 0.34;
 
@@ -242,7 +242,7 @@ export function ResearchHero() {
           Learning,
         </motion.h1>
 
-        {/* Stage 2: Airy 3-Layer Transformer Architecture */}
+        {/* Stage 2: Hand-Drawn Colored-Pencil Neural Network */}
         <motion.div
           style={{ y: tfY }}
           initial={{ opacity: 0, scale: 0.94, y: 12 }}
@@ -252,17 +252,17 @@ export function ResearchHero() {
         >
           <img
             ref={tfRef}
-            src="/hero/transformer.png"
-            alt="3D Transformer attention layers architecture"
+            src="/hero/neural-sketch.png"
+            alt="Hand-drawn colored-pencil neural network"
             onLoad={computePaths}
-            className="h-36 w-auto select-none object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.07)] lg:h-44 dark:drop-shadow-[0_12px_24px_rgba(0,0,0,0.45)]"
+            className="h-24 w-auto select-none object-contain sm:h-28 lg:h-32 dark:brightness-110"
           />
           <motion.span
             aria-hidden
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
             transition={{ duration: 0.4, delay: 0.55, ease: DEEPMIND_EASE }}
-            className="absolute right-6 bottom-0 size-2.5 rounded-full bg-[#FBBC04]"
+            className="absolute right-4 -bottom-2 size-2.5 rounded-full bg-[#FBBC04]"
           />
         </motion.div>
 
