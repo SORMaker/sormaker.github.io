@@ -25,7 +25,6 @@ function categoryOf(project: Project): FilterKey {
 export default function ProjectsSection() {
   const [filter, setFilter] = useState<FilterKey>("all");
   const visible = DATA.projects.filter((p) => filter === "all" || categoryOf(p) === filter);
-
   const isSingle = visible.length === 1;
 
   return (
@@ -51,7 +50,7 @@ export default function ProjectsSection() {
                 type="button"
                 onClick={() => setFilter(item.key)}
                 className={cn(
-                  "relative cursor-pointer pb-2 text-sm transition-colors duration-200",
+                  "relative cursor-pointer pb-2 text-sm transition-colors duration-300",
                   active ? "font-medium text-foreground" : "text-muted-foreground hover:text-foreground",
                 )}
               >
@@ -59,7 +58,7 @@ export default function ProjectsSection() {
                 {active && (
                   <motion.span
                     layoutId="project-tab-underline"
-                    transition={{ duration: 0.35, ease: DEEPMIND_EASE }}
+                    transition={{ duration: 0.4, ease: DEEPMIND_EASE }}
                     className="absolute inset-x-0 -bottom-px h-[2px] bg-primary"
                   />
                 )}
@@ -69,29 +68,35 @@ export default function ProjectsSection() {
         </div>
       </div>
 
-      <motion.div
-        layout
-        transition={{ duration: 0.45, ease: DEEPMIND_EASE }}
-        className={cn(
-          "grid grid-cols-1 gap-x-8 gap-y-10",
-          !isSingle && "md:grid-cols-2",
-        )}
-      >
-        <AnimatePresence mode="popLayout">
+      {/* Silky cross-dissolve + gentle glide between grid and full-width spotlight */}
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={filter}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -6 }}
+          transition={{ duration: 0.34, ease: DEEPMIND_EASE }}
+          className={cn(
+            "grid grid-cols-1 gap-x-8 gap-y-10",
+            !isSingle && "md:grid-cols-2",
+          )}
+        >
           {visible.map((project, index) => (
             <motion.div
               key={project.title}
-              layout
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 6 }}
-              transition={{ duration: 0.45, delay: index * 0.04, ease: DEEPMIND_EASE }}
+              transition={{
+                duration: 0.42,
+                delay: index * 0.05,
+                ease: DEEPMIND_EASE,
+              }}
             >
               <ProjectCard project={project} expanded={isSingle} />
             </motion.div>
           ))}
-        </AnimatePresence>
-      </motion.div>
+        </motion.div>
+      </AnimatePresence>
     </div>
   );
 }
