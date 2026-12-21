@@ -1,6 +1,5 @@
 "use client";
 
-import { Reveal } from "@/components/reveal";
 import { DATA } from "@/data/resume";
 import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { useState } from "react";
@@ -34,9 +33,9 @@ export function PublicationsSection() {
   }
 
   return (
-    <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-      <Reveal className="flex flex-col gap-4 lg:col-span-4">
-        <h2 className="font-display text-2xl font-normal tracking-[-0.02em] text-foreground sm:text-3xl">
+    <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
+      <div className="flex flex-col gap-3 lg:sticky lg:top-24 lg:col-span-4 lg:self-start">
+        <h2 className="font-display text-2xl font-normal tracking-[-0.02em] text-foreground sm:text-[28px]">
           Research
         </h2>
         <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
@@ -54,14 +53,16 @@ export function PublicationsSection() {
             aria-hidden
           />
         </a>
-      </Reveal>
+      </div>
 
       <div className="divide-y divide-border border-y border-border lg:col-span-8">
-        {DATA.publications.map((pub, index) => {
+        {DATA.publications.map((pub) => {
           const isCopied = copiedTitle === pub.title;
           return (
-            <Reveal key={pub.title} delay={0.05 * index}>
-              <article className="group flex flex-col gap-3 py-7 transition-colors duration-300 hover:bg-surface/55 sm:px-4">
+            <article
+              key={pub.title}
+              className="group flex flex-col gap-2.5 py-5 transition-colors duration-300 hover:bg-surface/55 sm:px-4"
+            >
                 <div className="flex items-center justify-between gap-4">
                   <span className="font-mono text-xs text-muted-foreground tabular-nums">
                     {pub.year ? `PRCV ${pub.year}` : pub.venue}
@@ -93,11 +94,10 @@ export function PublicationsSection() {
                   <Markdown>{pub.authors}</Markdown>
                 </div>
 
-                {pub.year && (
-                  <p className="text-sm text-muted-foreground/90 italic">{pub.venue}</p>
-                )}
-              </article>
-            </Reveal>
+              {pub.year && (
+                <p className="text-sm text-muted-foreground/90 italic">{pub.venue}</p>
+              )}
+            </article>
           );
         })}
       </div>

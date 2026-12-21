@@ -1,7 +1,7 @@
 "use client";
 
 import { ProjectCard } from "@/components/project-card";
-import { DEEPMIND_EASE, Reveal } from "@/components/reveal";
+import { DEEPMIND_EASE } from "@/components/reveal";
 import { DATA, type Project } from "@/data/resume";
 import { cn } from "@/lib/utils";
 import { AnimatePresence, motion } from "motion/react";
@@ -27,13 +27,13 @@ export default function ProjectsSection() {
   const visible = DATA.projects.filter((p) => filter === "all" || categoryOf(p) === filter);
 
   return (
-    <div className="flex flex-col gap-12">
-      <Reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+    <div className="flex flex-col gap-8">
+      <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
         <div className="max-w-xl">
-          <h2 className="font-display text-2xl font-normal tracking-[-0.02em] text-foreground sm:text-3xl">
+          <h2 className="font-display text-2xl font-normal tracking-[-0.02em] text-foreground sm:text-[28px]">
             Projects
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-[15.5px]">
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
             Selected work spanning microcontroller control loops, vision-and-language navigation, and dual-arm VLA
             policies.
           </p>
@@ -49,7 +49,7 @@ export default function ProjectsSection() {
                 type="button"
                 onClick={() => setFilter(item.key)}
                 className={cn(
-                  "relative cursor-pointer pb-2.5 text-sm transition-colors duration-200",
+                  "relative cursor-pointer pb-2 text-sm transition-colors duration-200",
                   active ? "font-medium text-foreground" : "text-muted-foreground hover:text-foreground",
                 )}
               >
@@ -65,9 +65,9 @@ export default function ProjectsSection() {
             );
           })}
         </div>
-      </Reveal>
+      </div>
 
-      <motion.div layout className="grid grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-2">
+      <motion.div layout className="grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2">
         <AnimatePresence mode="popLayout">
           {visible.map((project, index) => (
             <motion.div

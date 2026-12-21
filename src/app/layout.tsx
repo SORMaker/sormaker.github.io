@@ -66,7 +66,7 @@ export default function RootLayout({
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
           <TooltipProvider delayDuration={150}>
             <Navbar notes={noteIndex} />
-            <div className="mx-auto w-full max-w-6xl flex-1 px-5 py-8 sm:px-8 sm:py-12 lg:py-16">
+            <div className="mx-auto w-full max-w-6xl flex-1 px-5 py-4 sm:px-8 sm:py-6">
               {children}
             </div>
             <Footer />

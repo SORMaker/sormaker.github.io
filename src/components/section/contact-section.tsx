@@ -1,6 +1,5 @@
 "use client";
 
-import { Reveal } from "@/components/reveal";
 import { DATA } from "@/data/resume";
 import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { useState } from "react";
@@ -15,23 +14,23 @@ export default function ContactSection() {
   }
 
   return (
-    <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-      <Reveal className="lg:col-span-4">
-        <h2 className="font-display text-2xl font-normal tracking-[-0.02em] text-foreground sm:text-3xl">
+    <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
+      <div className="lg:sticky lg:top-24 lg:col-span-4 lg:self-start">
+        <h2 className="font-display text-2xl font-normal tracking-[-0.02em] text-foreground sm:text-[28px]">
           Contact
         </h2>
-      </Reveal>
+      </div>
 
-      <Reveal delay={0.06} className="flex flex-col gap-7 lg:col-span-8">
-        <p className="max-w-2xl font-display text-2xl font-normal leading-snug tracking-[-0.02em] text-foreground sm:text-3xl">
+      <div className="flex flex-col gap-6 lg:col-span-8">
+        <p className="max-w-2xl font-display text-xl font-normal leading-snug tracking-[-0.02em] text-foreground sm:text-2xl">
           Looking for internships in embodied AI and VLA. If you&apos;re working on robot learning, I&apos;d love to
           hear from you.
         </p>
 
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
           <a
             href={`mailto:${DATA.contact.email}`}
-            className="inline-flex items-center rounded-full bg-primary px-6 py-2.5 text-sm font-medium text-primary-foreground transition-opacity duration-200 hover:opacity-90"
+            className="inline-flex items-center rounded-full bg-primary px-5 py-2 text-sm font-medium text-primary-foreground transition-opacity duration-200 hover:opacity-90"
           >
             Send an email
           </a>
@@ -77,7 +76,7 @@ export default function ContactSection() {
             />
           </a>
         </div>
-      </Reveal>
+      </div>
     </div>
   );
 }

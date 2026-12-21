@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import { PublicationsSection } from "@/components/publications-section";
-import { Hairline, Reveal } from "@/components/reveal";
+import { Hairline, Reveal, ScrollStage } from "@/components/reveal";
 import ContactSection from "@/components/section/contact-section";
 import HonorsSection from "@/components/section/honors-section";
 import ProjectsSection from "@/components/section/projects-section";
@@ -12,32 +12,32 @@ import Markdown from "react-markdown";
 export default function Page() {
   return (
     <main id="top" className="flex flex-col">
-      {/* Editorial Hero */}
-      <section className="pt-10 pb-14 sm:pt-16 sm:pb-20 lg:pt-24 lg:pb-24">
-        <Reveal y={18}>
+      {/* Editorial Hero — compact, grounded, zero wasted void */}
+      <section className="pt-6 pb-10 sm:pt-10 sm:pb-12 lg:pt-14 lg:pb-14">
+        <Reveal y={10}>
           <p className="text-sm font-medium text-primary">
             Zhengyang Xie · SUSTech
           </p>
         </Reveal>
 
-        <Reveal delay={0.07} y={20}>
-          <h1 className="mt-5 max-w-4xl font-display text-4xl font-normal tracking-[-0.03em] text-foreground sm:text-5xl lg:text-[64px] lg:leading-[1.07]">
+        <Reveal delay={0.05} y={12}>
+          <h1 className="mt-3.5 max-w-4xl font-display text-4xl font-normal tracking-[-0.03em] text-foreground sm:text-5xl lg:text-[58px] lg:leading-[1.08]">
             Robot learning for the physical world.
           </h1>
         </Reveal>
 
-        <Reveal delay={0.14} y={16}>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-[20px] sm:leading-[1.6]">
+        <Reveal delay={0.1} y={10}>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-[18.5px] sm:leading-[1.6]">
             Master&apos;s student in Control Science and Engineering. Working on robotic manipulation,
             Vision-Language-Action policies, and control systems that hold up on real hardware.
           </p>
         </Reveal>
 
-        <Reveal delay={0.2} y={14}>
-          <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+        <Reveal delay={0.14} y={8}>
+          <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-3">
             <a
               href={`mailto:${DATA.contact.email}`}
-              className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-2.5 text-sm font-medium text-primary-foreground transition-opacity duration-200 hover:opacity-90"
+              className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2 text-sm font-medium text-primary-foreground transition-opacity duration-200 hover:opacity-90"
             >
               Get in touch
             </a>
@@ -79,38 +79,36 @@ export default function Page() {
         </Reveal>
       </section>
 
-      {/* About & Education */}
-      <section id="about" className="py-16 sm:py-24">
-        <Hairline className="mb-14 sm:mb-16" />
+      {/* About & Education — sticky left rail, gliding right column */}
+      <section id="about" className="py-8 sm:py-12">
+        <Hairline className="mb-8 sm:mb-10" />
 
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-          <Reveal className="flex flex-col gap-5 lg:col-span-4">
-            <h2 className="font-display text-2xl font-normal tracking-[-0.02em] text-foreground sm:text-3xl">
-              About
-            </h2>
-            <div className="flex items-center gap-3.5">
-              <img
-                src={DATA.avatarUrl}
-                alt={DATA.name}
-                className="size-12 rounded-full border border-border object-cover"
-              />
-              <div className="text-sm">
-                <div className="font-medium text-foreground">{DATA.name}</div>
-                <div className="text-muted-foreground">Shenzhen, China</div>
+        <ScrollStage>
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
+            <div className="flex flex-col gap-4 lg:sticky lg:top-24 lg:col-span-4 lg:self-start">
+              <h2 className="font-display text-2xl font-normal tracking-[-0.02em] text-foreground sm:text-[28px]">
+                About
+              </h2>
+              <div className="flex items-center gap-3">
+                <img
+                  src={DATA.avatarUrl}
+                  alt={DATA.name}
+                  className="size-11 rounded-full border border-border object-cover"
+                />
+                <div className="text-sm">
+                  <div className="font-medium text-foreground">{DATA.name}</div>
+                  <div className="text-xs text-muted-foreground">Shenzhen, China</div>
+                </div>
               </div>
             </div>
-          </Reveal>
 
-          <div className="flex flex-col gap-14 lg:col-span-8">
-            <Reveal delay={0.06}>
-              <div className="prose max-w-none text-[16.5px] leading-[1.8] text-pretty text-muted-foreground dark:prose-invert">
+            <div className="flex flex-col gap-10 lg:col-span-8">
+              <div className="prose max-w-none text-[16px] leading-[1.75] text-pretty text-muted-foreground dark:prose-invert">
                 <Markdown>{DATA.summary}</Markdown>
               </div>
-            </Reveal>
 
-            <Reveal delay={0.12}>
               <div id="education">
-                <h3 className="mb-4 font-mono text-xs uppercase tracking-widest text-muted-foreground">
+                <h3 className="mb-3 font-mono text-xs uppercase tracking-widest text-muted-foreground">
                   Education
                 </h3>
                 <div className="divide-y divide-border border-y border-border">
@@ -120,9 +118,9 @@ export default function Page() {
                       href={edu.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex items-center justify-between gap-4 py-5 transition-colors duration-300 hover:bg-surface/60 sm:px-3"
+                      className="group flex items-center justify-between gap-4 py-4 transition-colors duration-300 hover:bg-surface/60 sm:px-3"
                     >
-                      <div className="flex min-w-0 items-center gap-4">
+                      <div className="flex min-w-0 items-center gap-3.5">
                         <img
                           src={edu.logoUrl}
                           alt=""
@@ -146,33 +144,41 @@ export default function Page() {
                   ))}
                 </div>
               </div>
-            </Reveal>
+            </div>
           </div>
-        </div>
+        </ScrollStage>
       </section>
 
       {/* Research / Publications */}
-      <section id="publications" className="py-16 sm:py-24">
-        <Hairline className="mb-14 sm:mb-16" />
-        <PublicationsSection />
+      <section id="publications" className="py-8 sm:py-12">
+        <Hairline className="mb-8 sm:mb-10" />
+        <ScrollStage>
+          <PublicationsSection />
+        </ScrollStage>
       </section>
 
       {/* Projects */}
-      <section id="projects" className="py-16 sm:py-24">
-        <Hairline className="mb-14 sm:mb-16" />
-        <ProjectsSection />
+      <section id="projects" className="py-8 sm:py-12">
+        <Hairline className="mb-8 sm:mb-10" />
+        <ScrollStage>
+          <ProjectsSection />
+        </ScrollStage>
       </section>
 
       {/* Honors */}
-      <section id="honors" className="py-16 sm:py-24">
-        <Hairline className="mb-14 sm:mb-16" />
-        <HonorsSection />
+      <section id="honors" className="py-8 sm:py-12">
+        <Hairline className="mb-8 sm:mb-10" />
+        <ScrollStage>
+          <HonorsSection />
+        </ScrollStage>
       </section>
 
       {/* Contact */}
-      <section id="contact" className="py-16 sm:py-24">
-        <Hairline className="mb-14 sm:mb-16" />
-        <ContactSection />
+      <section id="contact" className="py-8 sm:py-12">
+        <Hairline className="mb-8 sm:mb-10" />
+        <ScrollStage>
+          <ContactSection />
+        </ScrollStage>
       </section>
     </main>
   );
