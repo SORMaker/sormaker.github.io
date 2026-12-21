@@ -35,7 +35,7 @@ export function ResearchHero() {
         viewBox="0 0 1100 380"
         fill="none"
         preserveAspectRatio="none"
-        className="pointer-events-none absolute inset-0 z-0 hidden size-full text-foreground/75 lg:block"
+        className="pointer-events-none absolute inset-0 z-0 hidden size-full text-foreground/75 md:block"
       >
         <defs>
           <filter id="graphite-journey" x="-5%" y="-5%" width="110%" height="110%">
@@ -59,7 +59,7 @@ export function ResearchHero() {
         <g filter="url(#graphite-journey)">
           {/* Playful winding S-curve + loop from MCU (bottom-center-left) -> VLN (mid-top) -> Robot Hand (top-right) */}
           <motion.path
-            d="M 415 292 C 470 338, 558 308, 540 248 C 526 202, 575 178, 618 156 C 692 118, 725 46, 815 44 C 858 43, 886 60, 906 82"
+            d="M 452 292 C 504 334, 566 302, 546 244 C 530 198, 578 176, 618 156 C 692 118, 725 46, 815 44 C 858 43, 886 60, 906 82"
             stroke="currentColor"
             strokeWidth="1.35"
             strokeLinecap="round"
@@ -69,7 +69,7 @@ export function ResearchHero() {
           />
           {/* Subtle second graphite pass for organic hand-drawn pressure */}
           <motion.path
-            d="M 416 293 C 471 339, 559 309, 541 249 C 527 203, 576 179, 619 157 C 693 119, 726 47, 816 45 C 859 44, 887 61, 907 83"
+            d="M 453 293 C 505 335, 567 303, 547 245 C 531 199, 579 177, 619 157 C 693 119, 726 47, 816 45 C 859 44, 887 61, 907 83"
             stroke="currentColor"
             strokeWidth="0.6"
             strokeOpacity="0.42"
@@ -88,17 +88,6 @@ export function ResearchHero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.35, delay: 1.55 }}
-          />
-          {/* Subtle bottom-left entry stroke hinting at the journey's start */}
-          <motion.path
-            d="M 12 356 C 58 334, 108 338, 146 368"
-            stroke="currentColor"
-            strokeWidth="1.2"
-            strokeOpacity="0.6"
-            strokeLinecap="round"
-            initial={{ pathLength: 0 }}
-            animate={{ pathLength: 1 }}
-            transition={{ duration: 0.8, delay: 0.4, ease: DEEPMIND_EASE }}
           />
         </g>
       </motion.svg>
@@ -173,7 +162,7 @@ export function ResearchHero() {
             learning on real hardware.
           </p>
 
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5 text-sm">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5 text-sm">
             <a
               href={`mailto:${DATA.contact.email}`}
               className="inline-flex items-center rounded-full bg-primary px-4 py-1.5 text-xs font-medium text-primary-foreground transition-opacity duration-200 hover:opacity-90"
