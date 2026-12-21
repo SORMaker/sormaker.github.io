@@ -57,37 +57,66 @@ export function ResearchHero() {
         </defs>
 
         <g filter="url(#graphite-journey)">
-          {/* Playful winding S-curve + loop from MCU (bottom-center-left) -> VLN (mid-top) -> Robot Hand (top-right) */}
+          {/* Arrow 1: loops around left of MCU chip -> curves up-right to Neural Network */}
           <motion.path
-            d="M 452 292 C 504 334, 566 302, 546 244 C 530 198, 578 176, 618 156 C 692 118, 725 46, 815 44 C 858 43, 886 60, 906 82"
+            d="M 426 322 C 378 326, 366 290, 384 252 C 404 210, 464 202, 504 192 C 524 187, 540 176, 552 166"
             stroke="currentColor"
             strokeWidth="1.35"
             strokeLinecap="round"
             initial={{ pathLength: 0 }}
             animate={{ pathLength: 1 }}
-            transition={{ duration: 1.55, delay: 0.25, ease: DEEPMIND_EASE }}
+            transition={{ duration: 0.95, delay: 0.2, ease: DEEPMIND_EASE }}
           />
-          {/* Subtle second graphite pass for organic hand-drawn pressure */}
           <motion.path
-            d="M 453 293 C 505 335, 567 303, 547 245 C 531 199, 579 177, 619 157 C 693 119, 726 47, 816 45 C 859 44, 887 61, 907 83"
+            d="M 427 323 C 379 327, 367 291, 385 253 C 405 211, 465 203, 505 193 C 525 188, 541 177, 553 167"
             stroke="currentColor"
             strokeWidth="0.6"
             strokeOpacity="0.42"
             strokeLinecap="round"
             initial={{ pathLength: 0 }}
             animate={{ pathLength: 1 }}
-            transition={{ duration: 1.55, delay: 0.28, ease: DEEPMIND_EASE }}
+            transition={{ duration: 0.95, delay: 0.23, ease: DEEPMIND_EASE }}
           />
-          {/* Hand-drawn arrowhead landing beside the Robotic Hand */}
           <motion.path
-            d="M 894 82 C 899 82.5, 903.5 83, 908 83.5 C 906.8 78.5, 905.5 74, 904 69"
+            d="M 538 166 C 543 166.5, 548 166.2, 553 165.5 C 550 170, 547.5 174.5, 545.5 179"
             stroke="currentColor"
             strokeWidth="1.35"
             strokeLinecap="round"
             strokeLinejoin="round"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.35, delay: 1.55 }}
+            transition={{ duration: 0.3, delay: 1.05 }}
+          />
+
+          {/* Arrow 2: Neural Network top-right -> playful loop-de-loop -> Robotic Hand */}
+          <motion.path
+            d="M 682 88 C 722 58, 766 46, 796 56 C 818 63, 816 86, 792 86 C 768 86, 764 56, 798 50 C 834 44, 876 76, 918 92"
+            stroke="currentColor"
+            strokeWidth="1.35"
+            strokeLinecap="round"
+            initial={{ pathLength: 0 }}
+            animate={{ pathLength: 1 }}
+            transition={{ duration: 1.1, delay: 0.75, ease: DEEPMIND_EASE }}
+          />
+          <motion.path
+            d="M 683 89 C 723 59, 767 47, 797 57 C 819 64, 817 87, 793 87 C 769 87, 765 57, 799 51 C 835 45, 877 77, 919 93"
+            stroke="currentColor"
+            strokeWidth="0.6"
+            strokeOpacity="0.42"
+            strokeLinecap="round"
+            initial={{ pathLength: 0 }}
+            animate={{ pathLength: 1 }}
+            transition={{ duration: 1.1, delay: 0.78, ease: DEEPMIND_EASE }}
+          />
+          <motion.path
+            d="M 906 83 C 910 86.5, 914.5 89.5, 919 92.5 C 913.5 94, 908.5 95.5, 903.5 96.5"
+            stroke="currentColor"
+            strokeWidth="1.35"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.3, delay: 1.75 }}
           />
         </g>
       </motion.svg>
