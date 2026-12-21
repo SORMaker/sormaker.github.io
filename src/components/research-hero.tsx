@@ -158,8 +158,7 @@ export function ResearchHero() {
           className="order-2 flex flex-col gap-5 md:order-1 md:col-span-4"
         >
           <p className="max-w-[290px] text-[14.5px] leading-[1.65] text-muted-foreground sm:text-[15px]">
-            Master&apos;s student at SUSTech. From embedded microcontrollers and spatial navigation to VLA robot
-            learning on real hardware.
+            Master&apos;s student at SUSTech. From embedded microcontrollers to VLA robot learning on real hardware.
           </p>
 
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5 text-sm">
