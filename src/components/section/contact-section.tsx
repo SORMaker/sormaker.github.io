@@ -29,6 +29,10 @@ export default function ContactSection() {
           <a href={DATA.contact.github} target="_blank" rel="noopener noreferrer" className={linkClass}>
             GitHub
           </a>
+          , or see my publications on{" "}
+          <a href={DATA.contact.orcid} target="_blank" rel="noopener noreferrer" className={linkClass}>
+            ORCID
+          </a>
           .
         </p>
       </div>
