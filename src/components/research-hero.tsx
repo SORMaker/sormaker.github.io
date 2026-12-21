@@ -57,9 +57,9 @@ export function ResearchHero() {
         </defs>
 
         <g filter="url(#graphite-journey)">
-          {/* Arrow 1: hugs MCU chip with gentle breathing room -> curves up-right to Transformer/Algorithm */}
+          {/* Arrow 1: hugs MCU chip left rim -> curves cleanly to left of Transformer */}
           <motion.path
-            d="M 448 314 C 422 312, 418 282, 434 252 C 450 222, 492 206, 526 192 C 542 185, 554 176, 566 168"
+            d="M 424 316 C 388 312, 384 276, 404 242 C 428 202, 492 184, 554 158"
             stroke="currentColor"
             strokeWidth="1.35"
             strokeLinecap="round"
@@ -68,7 +68,7 @@ export function ResearchHero() {
             transition={{ duration: 0.95, delay: 0.2, ease: DEEPMIND_EASE }}
           />
           <motion.path
-            d="M 449 315 C 423 313, 419 283, 435 253 C 451 223, 493 207, 527 193 C 543 186, 555 177, 567 169"
+            d="M 425 317 C 389 313, 385 277, 405 243 C 429 203, 493 185, 555 159"
             stroke="currentColor"
             strokeWidth="0.6"
             strokeOpacity="0.42"
@@ -78,7 +78,7 @@ export function ResearchHero() {
             transition={{ duration: 0.95, delay: 0.23, ease: DEEPMIND_EASE }}
           />
           <motion.path
-            d="M 552 168 C 557 168.5, 562 168.2, 567 167.5 C 564 172, 561.5 176.5, 559.5 181"
+            d="M 540 156 C 545 157, 550 157.5, 555 158 C 551.5 162, 548.5 166, 546 170"
             stroke="currentColor"
             strokeWidth="1.35"
             strokeLinecap="round"
@@ -88,9 +88,9 @@ export function ResearchHero() {
             transition={{ duration: 0.3, delay: 1.05 }}
           />
 
-          {/* Arrow 2: clean breathing gap off middle object -> loop-de-loop -> clean gap before Robotic Hand */}
+          {/* Arrow 2: clean gap off Transformer top-right -> centered loop-de-loop -> clean gap before Robotic Hand */}
           <motion.path
-            d="M 738 86 C 770 58, 808 46, 838 56 C 858 63, 856 86, 834 86 C 812 86, 808 56, 840 50 C 874 44, 912 72, 944 92"
+            d="M 692 84 C 734 54, 782 44, 816 54 C 838 61, 836 86, 812 86 C 788 86, 784 54, 818 48 C 856 42, 896 72, 928 92"
             stroke="currentColor"
             strokeWidth="1.35"
             strokeLinecap="round"
@@ -99,7 +99,7 @@ export function ResearchHero() {
             transition={{ duration: 1.1, delay: 0.75, ease: DEEPMIND_EASE }}
           />
           <motion.path
-            d="M 739 87 C 771 59, 809 47, 839 57 C 859 64, 857 87, 835 87 C 813 87, 809 57, 841 51 C 875 45, 913 73, 945 93"
+            d="M 693 85 C 735 55, 783 45, 817 55 C 839 62, 837 87, 813 87 C 789 87, 785 55, 819 49 C 857 43, 897 73, 929 93"
             stroke="currentColor"
             strokeWidth="0.6"
             strokeOpacity="0.42"
@@ -109,7 +109,7 @@ export function ResearchHero() {
             transition={{ duration: 1.1, delay: 0.78, ease: DEEPMIND_EASE }}
           />
           <motion.path
-            d="M 932 82 C 936 86, 940.5 89, 945 92.5 C 939.5 94, 934.5 95.5, 929.5 96.5"
+            d="M 916 82 C 920 86, 924.5 89, 929 92.5 C 923.5 94, 918.5 95.5, 913.5 96.5"
             stroke="currentColor"
             strokeWidth="1.35"
             strokeLinecap="round"
@@ -138,7 +138,7 @@ export function ResearchHero() {
           initial={{ opacity: 0, scale: 0.92, y: 14 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.75, delay: 0.16, ease: DEEPMIND_EASE }}
-          className="relative hidden items-center justify-center md:col-span-3 md:flex lg:col-span-3 lg:-translate-x-8 lg:translate-y-4"
+          className="relative hidden items-center justify-center md:col-span-3 md:flex lg:col-span-3 lg:translate-x-6 lg:translate-y-4"
         >
           <img
             src="/hero/transformer.png"
