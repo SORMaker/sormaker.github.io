@@ -10,12 +10,10 @@ import Link from "next/link";
 import Markdown from "react-markdown";
 
 export default function Page() {
-  const featured = DATA.projects[0];
-
   return (
     <main id="top" className="flex flex-col">
       {/* Editorial Hero */}
-      <section className="pt-8 pb-16 sm:pt-14 sm:pb-24 lg:pt-20">
+      <section className="pt-10 pb-14 sm:pt-16 sm:pb-20 lg:pt-24 lg:pb-24">
         <Reveal y={18}>
           <p className="text-sm font-medium text-primary">
             Zhengyang Xie · SUSTech
@@ -23,7 +21,7 @@ export default function Page() {
         </Reveal>
 
         <Reveal delay={0.07} y={20}>
-          <h1 className="mt-5 max-w-4xl font-display text-4xl font-normal tracking-[-0.03em] text-foreground sm:text-5xl lg:text-[62px] lg:leading-[1.08]">
+          <h1 className="mt-5 max-w-4xl font-display text-4xl font-normal tracking-[-0.03em] text-foreground sm:text-5xl lg:text-[64px] lg:leading-[1.07]">
             Robot learning for the physical world.
           </h1>
         </Reveal>
@@ -79,41 +77,6 @@ export default function Page() {
             </a>
           </div>
         </Reveal>
-
-        {/* Quiet Cinema Showcase of Real Robotics Work */}
-        {featured && (
-          <Reveal delay={0.26} y={22} className="mt-14 sm:mt-18">
-            <figure className="group">
-              <div className="overflow-hidden rounded-2xl bg-surface">
-                <video
-                  src={featured.video}
-                  poster={featured.image}
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  className="aspect-[16/9] w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.015]"
-                />
-              </div>
-              <figcaption className="mt-4 flex flex-col justify-between gap-2 text-sm text-muted-foreground sm:flex-row sm:items-center">
-                <span>
-                  <span className="font-medium text-foreground">{featured.title}</span>
-                  <span className="mx-2 text-border">—</span>
-                  Simulated TRON2 dual-arm three-bowl stacking with ACT
-                </span>
-                <a
-                  href={featured.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="link-underline inline-flex w-fit shrink-0 items-center gap-1 text-sm font-medium text-primary"
-                >
-                  View repository
-                  <ArrowUpRight className="size-3.5" aria-hidden />
-                </a>
-              </figcaption>
-            </figure>
-          </Reveal>
-        )}
       </section>
 
       {/* About & Education */}
