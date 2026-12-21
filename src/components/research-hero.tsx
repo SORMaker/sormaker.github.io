@@ -26,55 +26,92 @@ export function ResearchHero() {
       ref={containerRef}
       className="relative overflow-x-clip pt-6 pb-10 sm:pt-10 sm:pb-14 lg:pt-14 lg:pb-16"
     >
-      {/* Top-right hand-drawn curved arrow accent (inspired by research.google) */}
-      <motion.svg
-        aria-hidden
-        initial={{ opacity: 0, pathLength: 0 }}
-        animate={{ opacity: 0.72 }}
-        transition={{ duration: 0.9, delay: 0.25, ease: DEEPMIND_EASE }}
-        viewBox="0 0 180 76"
-        fill="none"
-        className="pointer-events-none absolute top-4 right-0 hidden w-36 text-foreground/75 lg:block xl:w-44"
-      >
-        <motion.path
-          d="M 174 52 C 138 6, 72 6, 18 32"
-          stroke="currentColor"
-          strokeWidth="1.4"
-          strokeLinecap="round"
-          strokeDasharray="2 1.5"
-          initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{ duration: 1.1, delay: 0.25, ease: DEEPMIND_EASE }}
-        />
-        <motion.path
-          d="M 24 21 L 16 33 L 29 36"
-          stroke="currentColor"
-          strokeWidth="1.4"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.4, delay: 1.0 }}
-        />
-      </motion.svg>
-
-      {/* Bottom-left delicate curved arc accent */}
+      {/* Top-right organic graphite pencil curved arrow (inspired by research.google) */}
       <motion.svg
         aria-hidden
         initial={{ opacity: 0 }}
-        animate={{ opacity: 0.6 }}
-        transition={{ duration: 0.9, delay: 0.4, ease: DEEPMIND_EASE }}
-        viewBox="0 0 120 48"
+        animate={{ opacity: 0.82 }}
+        transition={{ duration: 0.9, delay: 0.25, ease: DEEPMIND_EASE }}
+        viewBox="0 0 190 80"
         fill="none"
-        className="pointer-events-none absolute bottom-1 left-0 hidden w-24 text-foreground/65 md:block"
+        className="pointer-events-none absolute top-4 right-0 hidden w-40 text-foreground/80 lg:block xl:w-48"
       >
-        <path
-          d="M 2 22 C 36 8, 78 14, 108 44"
-          stroke="currentColor"
-          strokeWidth="1.35"
-          strokeLinecap="round"
-          strokeDasharray="2 1.5"
-        />
+        <defs>
+          <filter id="graphite-pencil" x="-10%" y="-10%" width="120%" height="120%">
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency="0.85"
+              numOctaves="3"
+              seed="7"
+              result="grain"
+            />
+            <feDisplacementMap
+              in="SourceGraphic"
+              in2="grain"
+              scale="1.6"
+              xChannelSelector="R"
+              yChannelSelector="G"
+            />
+          </filter>
+        </defs>
+        <g filter="url(#graphite-pencil)">
+          <motion.path
+            d="M 182 56 C 144 10, 76 8, 18 35"
+            stroke="currentColor"
+            strokeWidth="1.35"
+            strokeLinecap="round"
+            initial={{ pathLength: 0 }}
+            animate={{ pathLength: 1 }}
+            transition={{ duration: 1.05, delay: 0.25, ease: DEEPMIND_EASE }}
+          />
+          <motion.path
+            d="M 181 56.5 C 143 11, 75 9, 19 35.5"
+            stroke="currentColor"
+            strokeWidth="0.65"
+            strokeOpacity="0.45"
+            strokeLinecap="round"
+            initial={{ pathLength: 0 }}
+            animate={{ pathLength: 1 }}
+            transition={{ duration: 1.05, delay: 0.28, ease: DEEPMIND_EASE }}
+          />
+          <motion.path
+            d="M 25 23 C 22 28, 19 32, 16 35.5 C 21 36.2, 25.5 37.2, 30 38.5"
+            stroke="currentColor"
+            strokeWidth="1.35"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.35, delay: 0.95 }}
+          />
+        </g>
+      </motion.svg>
+
+      {/* Bottom-left organic graphite pencil arc */}
+      <motion.svg
+        aria-hidden
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 0.72 }}
+        transition={{ duration: 0.9, delay: 0.4, ease: DEEPMIND_EASE }}
+        viewBox="0 0 130 52"
+        fill="none"
+        className="pointer-events-none absolute bottom-1 left-0 hidden w-28 text-foreground/75 md:block"
+      >
+        <g filter="url(#graphite-pencil)">
+          <path
+            d="M 2 22 C 38 7, 82 13, 114 46"
+            stroke="currentColor"
+            strokeWidth="1.3"
+            strokeLinecap="round"
+          />
+          <path
+            d="M 3 22.8 C 39 8, 81 14, 113 46.5"
+            stroke="currentColor"
+            strokeWidth="0.6"
+            strokeOpacity="0.4"
+            strokeLinecap="round"
+          />
+        </g>
       </motion.svg>
 
       {/* Row 1: "Learning," + Floating Robotic Hand + Google Blue Dot */}
