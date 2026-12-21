@@ -6,143 +6,255 @@ import { DATA } from "@/data/resume";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { motion, useScroll, useTransform } from "motion/react";
 import Link from "next/link";
-import { useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+
+type ArrowPaths = {
+  width: number;
+  height: number;
+  arrow1: string;
+  arrow1Head: string;
+  arrow2: string;
+  arrow2Head: string;
+};
+
+/** Build a small hand-drawn open arrowhead at (x, y) pointing along angle `rad`. */
+function makeArrowHead(x: number, y: number, rad: number, len = 11): string {
+  const spread = 0.52;
+  const x1 = x - len * Math.cos(rad - spread);
+  const y1 = y - len * Math.sin(rad - spread);
+  const x2 = x - len * Math.cos(rad + spread);
+  const y2 = y - len * Math.sin(rad + spread);
+  return `M ${x1.toFixed(1)} ${y1.toFixed(1)} L ${x.toFixed(1)} ${y.toFixed(1)} L ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+}
 
 export function ResearchHero() {
   const containerRef = useRef<HTMLElement>(null);
+  const mcuRef = useRef<HTMLImageElement>(null);
+  const tfRef = useRef<HTMLImageElement>(null);
+  const handRef = useRef<HTMLImageElement>(null);
+
+  const [paths, setPaths] = useState<ArrowPaths | null>(null);
+
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start start", "end start"],
   });
 
   // Gentle staggered scroll parallax across the 3 milestones
-  const mcuY = useTransform(scrollYProgress, [0, 1], [0, 22]);
-  const vlnY = useTransform(scrollYProgress, [0, 1], [0, -14]);
-  const handY = useTransform(scrollYProgress, [0, 1], [0, -30]);
-  const handRotate = useTransform(scrollYProgress, [0, 1], [-6, -12]);
+  const mcuY = useTransform(scrollYProgress, [0, 1], [0, 18]);
+  const tfY = useTransform(scrollYProgress, [0, 1], [0, -12]);
+  const handY = useTransform(scrollYProgress, [0, 1], [0, -24]);
+  const handRotate = useTransform(scrollYProgress, [0, 1], [-5, -10]);
+
+  const computePaths = useCallback(() => {
+    const container = containerRef.current;
+    const mcuEl = mcuRef.current;
+    const tfEl = tfRef.current;
+    const handEl = handRef.current;
+    if (!container || !mcuEl || !tfEl || !handEl) return;
+
+    const c = container.getBoundingClientRect();
+    const m = mcuEl.getBoundingClientRect();
+    const t = tfEl.getBoundingClientRect();
+    const h = handEl.getBoundingClientRect();
+
+    // Hide on mobile where MCU & Transformer are hidden
+    if (m.width === 0 || t.width === 0 || h.width === 0) {
+      setPaths(null);
+      return;
+    }
+
+    const rel = (r: DOMRect) => ({
+      left: r.left - c.left,
+      right: r.right - c.left,
+      top: r.top - c.top,
+      bottom: r.bottom - c.top,
+      w: r.width,
+      h: r.height,
+    });
+
+    const mcu = rel(m);
+    const tf = rel(t);
+    const hand = rel(h);
+
+    // Arrow 1: hugs left rim of MCU -> glides cleanly to left side of Transformer with 16px breathing room
+    const a1StartX = mcu.left + mcu.w * 0.14;
+    const a1StartY = mcu.bottom - mcu.h * 0.14;
+    const a1EndX = tf.left - 16;
+    const a1EndY = tf.top + tf.h * 0.62;
+
+    const a1C1X = mcu.left - Math.min(34, mcu.w * 0.3);
+    const a1C1Y = mcu.bottom - mcu.h * 0.25;
+    const a1C2X = mcu.left - 6;
+    const a1C2Y = a1EndY + 26;
+
+    const arrow1 = `M ${a1StartX.toFixed(1)} ${a1StartY.toFixed(1)} C ${a1C1X.toFixed(1)} ${a1C1Y.toFixed(1)}, ${a1C2X.toFixed(1)} ${a1C2Y.toFixed(1)}, ${a1EndX.toFixed(1)} ${a1EndY.toFixed(1)}`;
+    const a1Angle = Math.atan2(a1EndY - a1C2Y, a1EndX - a1C2X);
+    const arrow1Head = makeArrowHead(a1EndX, a1EndY, a1Angle);
+
+    // Arrow 2: 18px off Transformer top-right -> centered loop-de-loop -> 18px before Robotic Hand
+    const a2StartX = tf.right + 18;
+    const a2StartY = tf.top + tf.h * 0.24;
+    const a2EndX = hand.left - 18;
+    const a2EndY = hand.top + hand.h * 0.34;
+
+    const gap = Math.max(80, a2EndX - a2StartX);
+    const midX = (a2StartX + a2EndX) / 2;
+    const topY = Math.min(a2StartY, a2EndY) - Math.min(26, gap * 0.12);
+    const loopR = Math.min(20, gap * 0.095);
+
+    const p1X = midX + loopR * 0.85;
+    const p1Y = topY + loopR * 0.25;
+    const p2X = midX - loopR * 0.1;
+    const p2Y = topY + loopR * 1.95;
+    const p3X = midX + loopR * 0.65;
+    const p3Y = topY + loopR * 0.05;
+
+    const exitCtrlX = a2EndX - gap * 0.2;
+    const exitCtrlY = a2EndY - loopR * 0.7;
+
+    const arrow2 = [
+      `M ${a2StartX.toFixed(1)} ${a2StartY.toFixed(1)}`,
+      `C ${(a2StartX + gap * 0.18).toFixed(1)} ${(topY - 6).toFixed(1)}, ${(midX - loopR * 0.6).toFixed(1)} ${(topY - 8).toFixed(1)}, ${p1X.toFixed(1)} ${p1Y.toFixed(1)}`,
+      `C ${(midX + loopR * 1.85).toFixed(1)} ${(topY + loopR * 0.75).toFixed(1)}, ${(midX + loopR * 1.45).toFixed(1)} ${p2Y.toFixed(1)}, ${p2X.toFixed(1)} ${p2Y.toFixed(1)}`,
+      `C ${(midX - loopR * 1.65).toFixed(1)} ${p2Y.toFixed(1)}, ${(midX - loopR * 1.35).toFixed(1)} ${(topY + loopR * 0.3).toFixed(1)}, ${p3X.toFixed(1)} ${p3Y.toFixed(1)}`,
+      `C ${(midX + loopR * 2.2).toFixed(1)} ${(topY - loopR * 0.2).toFixed(1)}, ${exitCtrlX.toFixed(1)} ${exitCtrlY.toFixed(1)}, ${a2EndX.toFixed(1)} ${a2EndY.toFixed(1)}`,
+    ].join(" ");
+
+    const a2Angle = Math.atan2(a2EndY - exitCtrlY, a2EndX - exitCtrlX);
+    const arrow2Head = makeArrowHead(a2EndX, a2EndY, a2Angle);
+
+    setPaths({
+      width: c.width,
+      height: c.height,
+      arrow1,
+      arrow1Head,
+      arrow2,
+      arrow2Head,
+    });
+  }, []);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    const raf = requestAnimationFrame(computePaths);
+    const ro = new ResizeObserver(() => computePaths());
+    ro.observe(container);
+    window.addEventListener("resize", computePaths);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      window.removeEventListener("resize", computePaths);
+    };
+  }, [computePaths]);
 
   return (
     <section
       ref={containerRef}
       className="relative overflow-x-clip pt-6 pb-10 sm:pt-10 sm:pb-14 lg:pt-12 lg:pb-16"
     >
-      {/* Winding organic graphite pencil path connecting MCU -> VLN -> Robot Hand */}
-      <motion.svg
-        aria-hidden
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 0.72 }}
-        transition={{ duration: 0.8, delay: 0.2, ease: DEEPMIND_EASE }}
-        viewBox="0 0 1100 380"
-        fill="none"
-        preserveAspectRatio="none"
-        className="pointer-events-none absolute inset-0 z-0 hidden size-full text-foreground/75 md:block"
-      >
-        <defs>
-          <filter id="graphite-journey" x="-5%" y="-5%" width="110%" height="110%">
-            <feTurbulence
-              type="fractalNoise"
-              baseFrequency="0.82"
-              numOctaves="3"
-              seed="11"
-              result="grain"
+      {/* Fully responsive graphite pencil arrows dynamically anchored to the 3 live elements */}
+      {paths && (
+        <motion.svg
+          aria-hidden
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 0.74 }}
+          transition={{ duration: 0.7, delay: 0.15, ease: DEEPMIND_EASE }}
+          viewBox={`0 0 ${paths.width} ${paths.height}`}
+          fill="none"
+          className="pointer-events-none absolute inset-0 z-0 hidden size-full text-foreground/75 md:block"
+        >
+          <defs>
+            <filter id="graphite-journey" x="-5%" y="-5%" width="110%" height="110%">
+              <feTurbulence
+                type="fractalNoise"
+                baseFrequency="0.82"
+                numOctaves="3"
+                seed="11"
+                result="grain"
+              />
+              <feDisplacementMap
+                in="SourceGraphic"
+                in2="grain"
+                scale="1.5"
+                xChannelSelector="R"
+                yChannelSelector="G"
+              />
+            </filter>
+          </defs>
+
+          <g filter="url(#graphite-journey)">
+            {/* Arrow 1: MCU -> Transformer */}
+            <motion.path
+              d={paths.arrow1}
+              stroke="currentColor"
+              strokeWidth="1.35"
+              strokeLinecap="round"
+              initial={{ pathLength: 0 }}
+              animate={{ pathLength: 1 }}
+              transition={{ duration: 0.9, delay: 0.2, ease: DEEPMIND_EASE }}
             />
-            <feDisplacementMap
-              in="SourceGraphic"
-              in2="grain"
-              scale="1.55"
-              xChannelSelector="R"
-              yChannelSelector="G"
+            <motion.path
+              d={paths.arrow1Head}
+              stroke="currentColor"
+              strokeWidth="1.35"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.3, delay: 1.0 }}
             />
-          </filter>
-        </defs>
 
-        <g filter="url(#graphite-journey)">
-          {/* Arrow 1: hugs MCU chip left rim -> curves cleanly to left of Transformer */}
-          <motion.path
-            d="M 424 316 C 388 312, 384 276, 404 242 C 428 202, 492 184, 554 158"
-            stroke="currentColor"
-            strokeWidth="1.35"
-            strokeLinecap="round"
-            initial={{ pathLength: 0 }}
-            animate={{ pathLength: 1 }}
-            transition={{ duration: 0.95, delay: 0.2, ease: DEEPMIND_EASE }}
-          />
-          <motion.path
-            d="M 425 317 C 389 313, 385 277, 405 243 C 429 203, 493 185, 555 159"
-            stroke="currentColor"
-            strokeWidth="0.6"
-            strokeOpacity="0.42"
-            strokeLinecap="round"
-            initial={{ pathLength: 0 }}
-            animate={{ pathLength: 1 }}
-            transition={{ duration: 0.95, delay: 0.23, ease: DEEPMIND_EASE }}
-          />
-          <motion.path
-            d="M 540 156 C 545 157, 550 157.5, 555 158 C 551.5 162, 548.5 166, 546 170"
-            stroke="currentColor"
-            strokeWidth="1.35"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.3, delay: 1.05 }}
-          />
+            {/* Arrow 2: Transformer -> loop-de-loop -> Robotic Hand */}
+            <motion.path
+              d={paths.arrow2}
+              stroke="currentColor"
+              strokeWidth="1.35"
+              strokeLinecap="round"
+              initial={{ pathLength: 0 }}
+              animate={{ pathLength: 1 }}
+              transition={{ duration: 1.05, delay: 0.65, ease: DEEPMIND_EASE }}
+            />
+            <motion.path
+              d={paths.arrow2Head}
+              stroke="currentColor"
+              strokeWidth="1.35"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.3, delay: 1.6 }}
+            />
+          </g>
+        </motion.svg>
+      )}
 
-          {/* Arrow 2: clean gap off Transformer top-right -> centered loop-de-loop -> clean gap before Robotic Hand */}
-          <motion.path
-            d="M 692 84 C 734 54, 782 44, 816 54 C 838 61, 836 86, 812 86 C 788 86, 784 54, 818 48 C 856 42, 896 72, 928 92"
-            stroke="currentColor"
-            strokeWidth="1.35"
-            strokeLinecap="round"
-            initial={{ pathLength: 0 }}
-            animate={{ pathLength: 1 }}
-            transition={{ duration: 1.1, delay: 0.75, ease: DEEPMIND_EASE }}
-          />
-          <motion.path
-            d="M 693 85 C 735 55, 783 45, 817 55 C 839 62, 837 87, 813 87 C 789 87, 785 55, 819 49 C 857 43, 897 73, 929 93"
-            stroke="currentColor"
-            strokeWidth="0.6"
-            strokeOpacity="0.42"
-            strokeLinecap="round"
-            initial={{ pathLength: 0 }}
-            animate={{ pathLength: 1 }}
-            transition={{ duration: 1.1, delay: 0.78, ease: DEEPMIND_EASE }}
-          />
-          <motion.path
-            d="M 916 82 C 920 86, 924.5 89, 929 92.5 C 923.5 94, 918.5 95.5, 913.5 96.5"
-            stroke="currentColor"
-            strokeWidth="1.35"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.3, delay: 1.75 }}
-          />
-        </g>
-      </motion.svg>
-
-      {/* Row 1: "Learning," + Stage 2 (VLN Spatial Cube) + Stage 3 (Robotic Hand) */}
+      {/* Row 1: "Learning," + Stage 2 (Transformer) + Stage 3 (Robotic Hand) */}
       <div className="relative z-10 grid grid-cols-1 items-center gap-6 md:grid-cols-12">
         <motion.h1
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, ease: DEEPMIND_EASE }}
-          className="font-display text-[54px] font-normal leading-[0.95] tracking-[-0.045em] text-foreground sm:text-[74px] md:col-span-6 lg:col-span-5 lg:text-[98px]"
+          className="font-display text-[54px] font-normal leading-[0.95] tracking-[-0.045em] text-foreground sm:text-[74px] md:col-span-5 lg:text-[98px]"
         >
           Learning,
         </motion.h1>
 
         {/* Stage 2: Airy 3-Layer Transformer Architecture */}
         <motion.div
-          style={{ y: vlnY }}
-          initial={{ opacity: 0, scale: 0.92, y: 14 }}
+          style={{ y: tfY }}
+          initial={{ opacity: 0, scale: 0.94, y: 12 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.75, delay: 0.16, ease: DEEPMIND_EASE }}
-          className="relative hidden items-center justify-center md:col-span-3 md:flex lg:col-span-3 lg:translate-x-6 lg:translate-y-4"
+          className="relative hidden items-center justify-center md:col-span-3 md:flex lg:translate-y-4"
         >
           <img
+            ref={tfRef}
             src="/hero/transformer.png"
             alt="3D Transformer attention layers architecture"
+            onLoad={computePaths}
             className="h-36 w-auto select-none object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.07)] lg:h-44 dark:drop-shadow-[0_12px_24px_rgba(0,0,0,0.45)]"
           />
           <motion.span
@@ -157,14 +269,16 @@ export function ResearchHero() {
         {/* Stage 3: Embodied Robotic Hand */}
         <motion.div
           style={{ y: handY, rotate: handRotate }}
-          initial={{ opacity: 0, scale: 0.92, y: 16 }}
+          initial={{ opacity: 0, scale: 0.94, y: 14 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.24, ease: DEEPMIND_EASE }}
-          className="relative mx-auto flex items-center justify-center sm:mx-0 md:col-span-3 md:justify-end lg:col-span-4 lg:pr-4"
+          className="relative mx-auto flex items-center justify-center sm:mx-0 md:col-span-4 md:justify-end lg:pr-4"
         >
           <img
+            ref={handRef}
             src="/hero/robot-hand.png"
             alt="Articulated robotic manipulator hand"
+            onLoad={computePaths}
             className="h-32 w-auto select-none object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.08)] sm:h-36 lg:h-44 dark:drop-shadow-[0_14px_28px_rgba(0,0,0,0.45)]"
           />
           <motion.span
@@ -228,17 +342,19 @@ export function ResearchHero() {
           </div>
         </motion.div>
 
-        {/* Stage 1: Microcontroller Chip (where the journey starts) */}
+        {/* Stage 1: Microcontroller Chip */}
         <motion.div
           style={{ y: mcuY }}
-          initial={{ opacity: 0, scale: 0.92, y: 12 }}
+          initial={{ opacity: 0, scale: 0.94, y: 12 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.75, delay: 0.08, ease: DEEPMIND_EASE }}
           className="relative order-3 hidden items-center justify-center md:order-2 md:col-span-3 md:flex lg:-translate-x-4 lg:translate-y-4"
         >
           <img
+            ref={mcuRef}
             src="/hero/mcu-chip.png"
             alt="Embedded RISC-V microcontroller chip"
+            onLoad={computePaths}
             className="h-20 w-auto select-none object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.08)] lg:h-24 dark:drop-shadow-[0_12px_24px_rgba(0,0,0,0.45)]"
           />
           <motion.span
