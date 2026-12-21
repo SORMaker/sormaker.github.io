@@ -315,7 +315,7 @@ export function ResearchHero() {
               href="/blog/"
               className="link-underline group inline-flex items-center gap-1 text-xs font-medium text-foreground"
             >
-              Notes
+              Blog
               <ArrowRight
                 className="size-3.5 text-muted-foreground transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:text-foreground"
                 aria-hidden
