@@ -1,83 +1,19 @@
 /* eslint-disable @next/next/no-img-element */
 import { PublicationsSection } from "@/components/publications-section";
-import { Hairline, Reveal, ScrollStage } from "@/components/reveal";
+import { ResearchHero } from "@/components/research-hero";
+import { Hairline, ScrollStage } from "@/components/reveal";
 import ContactSection from "@/components/section/contact-section";
 import HonorsSection from "@/components/section/honors-section";
 import ProjectsSection from "@/components/section/projects-section";
 import { DATA } from "@/data/resume";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import Markdown from "react-markdown";
 
 export default function Page() {
   return (
     <main id="top" className="flex flex-col">
-      {/* Editorial Hero — compact, grounded, zero wasted void */}
-      <section className="pt-6 pb-10 sm:pt-10 sm:pb-12 lg:pt-14 lg:pb-14">
-        <Reveal y={10}>
-          <p className="text-sm font-medium text-primary">
-            Zhengyang Xie · SUSTech
-          </p>
-        </Reveal>
-
-        <Reveal delay={0.05} y={12}>
-          <h1 className="mt-3.5 max-w-4xl font-display text-4xl font-normal tracking-[-0.03em] text-foreground sm:text-5xl lg:text-[58px] lg:leading-[1.08]">
-            Robot learning for the physical world.
-          </h1>
-        </Reveal>
-
-        <Reveal delay={0.1} y={10}>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-[18.5px] sm:leading-[1.6]">
-            Master&apos;s student in Control Science and Engineering. Working on robotic manipulation,
-            Vision-Language-Action policies, and control systems that hold up on real hardware.
-          </p>
-        </Reveal>
-
-        <Reveal delay={0.14} y={8}>
-          <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-3">
-            <a
-              href={`mailto:${DATA.contact.email}`}
-              className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2 text-sm font-medium text-primary-foreground transition-opacity duration-200 hover:opacity-90"
-            >
-              Get in touch
-            </a>
-            <Link
-              href="/blog/"
-              className="link-underline group inline-flex items-center gap-1.5 text-sm font-medium text-foreground"
-            >
-              Read study notes
-              <ArrowRight
-                className="size-4 text-muted-foreground transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 group-hover:text-foreground"
-                aria-hidden
-              />
-            </Link>
-            <a
-              href={DATA.contact.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="link-underline group inline-flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
-            >
-              GitHub
-              <ArrowUpRight
-                className="size-3.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                aria-hidden
-              />
-            </a>
-            <a
-              href={DATA.contact.orcid}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="link-underline group inline-flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
-            >
-              ORCID
-              <ArrowUpRight
-                className="size-3.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                aria-hidden
-              />
-            </a>
-          </div>
-        </Reveal>
-      </section>
+      {/* Google Research-inspired Editorial Poster Hero */}
+      <ResearchHero />
 
       {/* About & Education — sticky left rail, gliding right column */}
       <section id="about" className="py-8 sm:py-12">
