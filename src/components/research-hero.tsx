@@ -312,6 +312,15 @@ export function ResearchHero() {
             >
               Get in touch
             </a>
+            <a
+              href={DATA.contact.cv}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link-underline inline-flex items-center gap-0.5 text-xs font-medium text-foreground transition-colors hover:text-primary"
+            >
+              CV
+              <ArrowUpRight className="size-3 text-muted-foreground" aria-hidden />
+            </a>
             <Link
               href="/blog/"
               className="link-underline group inline-flex items-center gap-1 text-xs font-medium text-foreground"

@@ -13,6 +13,10 @@ export type Project = {
   imageAlt?: string;
   imageFit?: "cover" | "contain";
   video?: string;
+  /** Optional internal interactive showcase route. */
+  demoHref?: string;
+  /** Optional live interactive card visual. */
+  interactive?: "vln";
 };
 
 export type Honor = {
@@ -32,18 +36,18 @@ export const DATA = {
   description:
     "Master's student at SUSTech working on robot learning.",
   summary:
-    "I'm a master's student in Control Science and Engineering at [SUSTech](/#education). I'm interested in how robots learn manipulation skills from demonstrations, and in what it takes to make those skills hold up on real hardware.\n\nMost recently, I collected teleoperation data for a multi-task VLA policy on the TRON2 dual-arm robot at [TRON Camp 2026](/#projects), where our team placed 2nd in table clearing and 5th overall. Before that, I explored LLM-based planning for vision-and-language navigation and co-authored [MD-Grasp](/#publications), a real-time grasp detection network (PRCV 2025).\n\nMy foundation is in control. At Donghua University, I built a self-balancing autonomous bicycle and a vision-guided laser tracking system — both won [national first prizes](/#honors). I'm currently looking for **internships in embodied AI and VLA**.",
+    "I'm a master's student in Control Science and Engineering at [SUSTech](/#education). I'm interested in how robots learn manipulation skills from demonstrations, and in what it takes to make those skills hold up on real hardware.\n\nMost recently, I collected teleoperation data for a multi-task VLA policy on the TRON2 dual-arm robot at [TRON Camp 2026](/#projects), where our team placed 2nd in table clearing and 5th overall. Before that, I explored LLM-based planning for vision-and-language navigation and co-authored [MD-Grasp](/#publications), a real-time grasp detection network (PRCV 2025).\n\nMy foundation is in control. At Donghua University, I built a self-balancing autonomous bicycle and a vision-guided laser tracking system — both won [national first prizes](/#honors). I'm currently looking for **internships in embodied AI and robot learning**.",
   // TODO(补充): 头像目前是卡通狗，求职用可换成真人照片
   avatarUrl: "/avatar.webp",
   navbar: [
     { href: "/", icon: HomeIcon, label: "Home" },
     { href: "/blog/", icon: BookOpenText, label: "Blog" },
   ],
-  // TODO(补充): 可补充 LinkedIn / Google Scholar 等主页，以及简历 PDF 下载按钮
   contact: {
     email: "xiezy3@gmail.com",
     github: "https://github.com/SORMaker",
     orcid: "https://orcid.org/0009-0009-1679-2392",
+    cv: "/cv.pdf",
   },
   education: [
     {
@@ -74,6 +78,7 @@ export const DATA = {
       image: "/projects/act-t4-poster.webp",
       imageAlt: "Simulated TRON2 dual-arm robot stacking three bowls with an ACT policy",
       video: "/projects/act-t4.mp4",
+      demoHref: "/projects/troncamp/",
     },
     {
       title: "Vision-and-Language Navigation",
@@ -83,8 +88,9 @@ export const DATA = {
         "Project lead. I raised the validation success rate by **11 points** by training a Seq2Seq agent (LSTM with attention) on R2R with student forcing instead of teacher forcing. I then reproduced [MapGPT](https://arxiv.org/abs/2401.07314) (ACL 2024), a GPT-4o agent that plans on a map of visited viewpoints, and built top-down trajectory views to study its failures. The work later grew into [MD-Grasp](/#publications) (PRCV 2025).",
       technologies: ["PyTorch", "LLM Agents", "Matterport3D", "Seq2Seq"],
       image: "/projects/vln-navigation-success.gif",
-      imageAlt: "Top-down replay of a Seq2Seq agent's route next to the ground-truth route",
-      imageFit: "contain",
+      imageAlt: "Interactive 2.5D replay of a Seq2Seq agent navigating a multi-floor Matterport3D home",
+      demoHref: "/projects/vln/",
+      interactive: "vln",
     },
     {
       title: "Autonomous Off-road Bicycle",
@@ -170,12 +176,12 @@ export const DATA = {
       year: "",
     },
     {
-      // TODO(补充): 论文 DOI / PDF 链接
       title:
         "MD-Grasp: Background-Adaptive Grasp Detection for Real-time Robotic Manipulation Using Mamba and Attention Fusion Network",
       authors: "Futeng Liu, Diankai Sun, **Zhengyang Xie**, Jiacui Huang, Hongtao Zhang, Mingbo Zhao",
       venue: "Proceedings of the 8th Chinese Conference on Pattern Recognition and Computer Vision (PRCV), pp. 62–76",
       year: "2025",
+      doi: "https://doi.org/10.1007/978-981-95-5740-0_5",
     },
   ],
 };

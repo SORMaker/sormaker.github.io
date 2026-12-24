@@ -18,7 +18,8 @@ const BIBTEX_MAP: Record<string, string> = {
   author={Liu, Futeng and Sun, Diankai and Xie, Zhengyang and Huang, Jiacui and Zhang, Hongtao and Zhao, Mingbo},
   booktitle={Proceedings of the 8th Chinese Conference on Pattern Recognition and Computer Vision (PRCV)},
   pages={62--76},
-  year={2025}
+  year={2025},
+  doi={10.1007/978-981-95-5740-0_5}
 }`,
 };
 
@@ -68,27 +69,51 @@ export function PublicationsSection() {
                   <span className="font-mono text-xs text-muted-foreground tabular-nums">
                     {pub.year ? `PRCV ${pub.year}` : pub.venue}
                   </span>
-                  <button
-                    type="button"
-                    onClick={() => copyBibtex(pub.title)}
-                    className="inline-flex cursor-pointer items-center gap-1.5 text-xs text-muted-foreground transition-colors duration-200 hover:text-foreground"
-                  >
-                    {isCopied ? (
-                      <>
-                        <Check className="size-3.5 text-primary" aria-hidden />
-                        <span className="text-primary">Copied</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="size-3.5" aria-hidden />
-                        <span>BibTeX</span>
-                      </>
+                  <div className="flex items-center gap-4">
+                    {"doi" in pub && pub.doi && (
+                      <a
+                        href={pub.doi}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="link-underline inline-flex items-center gap-1 text-xs font-medium text-primary"
+                      >
+                        DOI
+                        <ArrowUpRight className="size-3.5" aria-hidden />
+                      </a>
                     )}
-                  </button>
+                    <button
+                      type="button"
+                      onClick={() => copyBibtex(pub.title)}
+                      className="inline-flex cursor-pointer items-center gap-1.5 text-xs text-muted-foreground transition-colors duration-200 hover:text-foreground"
+                    >
+                      {isCopied ? (
+                        <>
+                          <Check className="size-3.5 text-primary" aria-hidden />
+                          <span className="text-primary">Copied</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="size-3.5" aria-hidden />
+                          <span>BibTeX</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
                 </div>
 
                 <h3 className="font-display text-lg font-medium leading-snug tracking-[-0.015em] text-foreground sm:text-[19px]">
-                  {pub.title}
+                  {"doi" in pub && pub.doi ? (
+                    <a
+                      href={pub.doi}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="transition-colors duration-200 hover:text-primary"
+                    >
+                      {pub.title}
+                    </a>
+                  ) : (
+                    pub.title
+                  )}
                 </h3>
 
                 <div className="text-sm leading-relaxed text-muted-foreground [&_p]:m-0 [&_strong]:font-medium [&_strong]:text-foreground">

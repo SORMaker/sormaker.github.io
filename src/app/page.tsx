@@ -5,6 +5,7 @@ import { Hairline, ScrollStage } from "@/components/reveal";
 import ContactSection from "@/components/section/contact-section";
 import HonorsSection from "@/components/section/honors-section";
 import ProjectsSection from "@/components/section/projects-section";
+import { WestieMascot } from "@/components/westie-mascot";
 import { DATA } from "@/data/resume";
 import { ArrowUpRight } from "lucide-react";
 import Markdown from "react-markdown";
@@ -116,6 +117,9 @@ export default function Page() {
           <ContactSection />
         </ScrollStage>
       </section>
+
+      {/* Real Westie Coffee Master peeking from the right edge */}
+      <WestieMascot />
     </main>
   );
 }

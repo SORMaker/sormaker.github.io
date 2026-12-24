@@ -24,8 +24,8 @@ export default function ContactSection() {
 
       <div className="flex flex-col gap-6 lg:col-span-8">
         <p className="max-w-2xl font-display text-xl font-normal leading-snug tracking-[-0.02em] text-foreground sm:text-2xl">
-          Looking for internships in embodied AI and VLA. If you&apos;re working on robot learning, I&apos;d love to
-          hear from you.
+          Looking for internships in embodied AI and robot learning. If you&apos;re working on robot
+          learning, I&apos;d love to hear from you.
         </p>
 
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
@@ -52,6 +52,18 @@ export default function ContactSection() {
               </>
             )}
           </button>
+          <a
+            href={DATA.contact.cv}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link-underline group inline-flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
+          >
+            CV
+            <ArrowUpRight
+              className="size-3.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              aria-hidden
+            />
+          </a>
           <a
             href={DATA.contact.github}
             target="_blank"

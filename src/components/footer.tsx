@@ -15,6 +15,14 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-wrap items-center gap-6">
+          <a
+            href={DATA.contact.cv}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link-underline transition-colors hover:text-foreground"
+          >
+            CV
+          </a>
           <Link href="/blog/" className="link-underline transition-colors hover:text-foreground">
             Blog
           </Link>
